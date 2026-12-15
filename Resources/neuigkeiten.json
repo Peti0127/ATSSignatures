@@ -1,6 +1,12 @@
 {
-  "version": "1.5.1",
+  "version": "1.5.2",
   "releases": [
+    {
+      "version": "1.5.2",
+      "changes": [
+        "FIX: Bei Antworten und Weiterleitungen im Nur-Text-Format wird die Signatur wieder eingefügt (als Text, ohne Logo und Banner) – statt der Meldung „Das Format des angegebenen Datenobjekts ist ungültig“"
+      ]
+    },
     {
       "version": "1.5.1",
       "changes": [
