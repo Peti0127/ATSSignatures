@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="de" data-build="fd6814a1c8">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Attensam Hilfe</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABKVBMVEUAAADgAADfAAD/AADiAADhAADhAADiAADhAADYAADhAADiAADgAADhAADkAADhAADgAADhAADhAAD/AADiAADhAADgAADlAADhAADhAADgAADhAADgAADhAAD/AADhAADhAADkAADbAADhAADhAADdAADhAADiAADhAADhAADhAADhAADmAADgAADgAADgAADiAADhAADhAADhAADgAADhAADgAADhAADhAADjAADhAADhAADiAADhAADgAADgAADhAADjAADhAADfAADiAADiAADhAADhAADhAADiAADhAADhAADiAADhAADhAADgAADgAADhAADiAADhAADhAADcAADhAADfAADhAADhAADgAAD/AADjAADiAADiAADjAADjAADhAAD///+ZudeEAAAAYXRSTlMAGUAEI/CwlDMN8Zxs9hPTc0PcAq3iSh3740m1hX8B2v4mB+j8HniMXKq77grIZDHQnzv3UqGmd8El/foa3lO3fgmXOINHhvMiUMM8LNaBa8D4aVTyFnAIuZpLAzZGPi0SEn2rxQAAAAFiS0dEYiu5HTwAAAAJcEhZcwAAAdEAAAHRAQyRTPMAAAAHdElNRQflDA8OIxS5I1PQAAABCUlEQVQ4y2NgoDNgZGLGK8/CmsiGVwF7YmIiBx55Ti6gAm48CniA8om8fLgV8IMUJArglBcEyycKCeNSIAKUFQViMRzy4hKJiZJSQAXSOBTIAOVk5eQTExUUscorKScmqqgyqAGVqWNVoAGU4dLU1AJS2jrYFOgmIoAeFnl9JPlEAywKDJEVJBphyPMZA4VNOEDAFMgyw1BgDhS1gDAtrRITrW3Q5IVtgQrsoBx7INuBgRzg6CSOzHV2cUVT4Jbo7uYBU+zplZho5Y0i72MN8qCvoZ+/uXpAINi3QSgKgkMS0YB8KKoV4tzWyNKiYeEYzmQMi4AaIxQZFY3dK9HiMbFx8QlkBQO5AADiCU4jdj6PHwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMS0xMi0xNVQxNDozNToyMCswMDowMJfACAgAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjEtMTItMTVUMTQ6MzU6MjArMDA6MDDmnbC0AAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==">
+  <script>
+    const route = new URLSearchParams(window.location.search);
+    document.documentElement.dataset.view = "help";
+    document.documentElement.dataset.mobile = route.get("mobile") === "1" ? "true" : "false";
+  </script>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script defer src="help.js?rev=fd6814a1c8"></script>
+  <style>
+    :root { color-scheme:light; --red:#e10000; --ink:#090909; --muted:#666; --line:#d2d2d2; --paper:#f7f7f7; --surface:#fff; --control-bg:#fff; --control-ink:#090909; --control-border:#aaa; --hover:#f1f1f1; --footer-bg:rgba(255,255,255,.98); --button-bg:#090909; --button-ink:#fff; }
+    :root[data-client-theme="dark"] { color-scheme:dark; --ink:#f2f2f2; --muted:#b8b8b8; --line:#4a4a4a; --paper:#111; --surface:#222; --control-bg:#2b2b2b; --control-ink:#f5f5f5; --control-border:#656565; --hover:#333; --footer-bg:rgba(28,28,28,.98); --button-bg:#ededed; --button-ink:#111; }
+    /* Classic Outlook "Dark Gray" (Dunkelgrau): dark grey pane, light grey header,
+       footer and controls. Text colour follows the surface it sits on. */
+    :root[data-client-theme="gray"] { color-scheme:dark; --ink:#ffffff; --muted:#f0f0f0; --line:#8c8c8c; --paper:#666666; --surface:#d4d4d4; --control-bg:#f7f7f7; --control-ink:#141414; --control-border:#7a7a7a; --hover:#e3e3e3; --footer-bg:#d4d4d4; --button-bg:#1f1f1f; --button-ink:#ffffff; }
+    :root[data-client-theme="gray"] header, :root[data-client-theme="gray"] .status-footer, :root[data-client-theme="gray"] .custom-editor, :root[data-client-theme="gray"] .access-denied, :root[data-client-theme="gray"] .context-menu { --ink:#141414; --muted:#3a3a3a; --line:#9e9e9e; --hover:#c2c2c2; color:var(--ink); }
+    :root[data-client-theme="gray"] .step, :root[data-client-theme="gray"] .inline-link { color:#ffc9c9; }
+    :root[data-client-theme="gray"] .validation-warnings, :root[data-client-theme="gray"] .status.error { color:#ffd6d6; }
+    :root[data-client-theme="gray"] header .eyebrow, :root[data-client-theme="gray"] .status-footer .status.error { color:#b00000; }
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-client-theme="light"]) { color-scheme:dark; --ink:#f2f2f2; --muted:#b8b8b8; --line:#4a4a4a; --paper:#111; --surface:#222; --control-bg:#2b2b2b; --control-ink:#f5f5f5; --control-border:#656565; --hover:#333; --footer-bg:rgba(28,28,28,.98); --button-bg:#ededed; --button-ink:#111; }
+    }
+    * { box-sizing:border-box; }
+    body { min-height:100vh; margin:0; color:var(--ink); background:var(--paper); font-family:Inter,"Segoe UI",Arial,sans-serif; }
+    .route-view { display:none; }
+    html[data-view="taskpane"] #taskpane-view,
+    html[data-view="settings"] #settings-view,
+    html[data-view="help"] #help-view,
+    html[data-view="news"] #news-view { display:block; }
+    header { display:flex; align-items:center; gap:12px; min-height:72px; padding:15px 18px; background:var(--surface); border-bottom:3px solid var(--red); }
+    .logo-frame { display:grid; place-items:center; width:38px; height:34px; flex:0 0 auto; padding-right:12px; border-right:1px solid var(--line); }
+    .logo { display:block; width:24px; height:24px; object-fit:contain; }
+    .eyebrow { margin:0 0 2px; color:var(--red); font-size:9px; font-weight:800; letter-spacing:.16em; }
+    h1 { margin:0; color:var(--ink); font-size:18px; font-weight:600; }
+    h2 { margin:0; font-size:20px; font-weight:600; }
+    .nav-link { display:grid; place-items:center; width:36px; height:36px; margin-left:auto; padding:0; border:0; border-radius:0; color:var(--ink); background:transparent; font-size:21px; font-weight:400; line-height:1; text-decoration:none; }
+    .nav-link:hover, .nav-link:focus-visible { color:var(--red); background:var(--hover); outline:2px solid rgba(225,0,0,.18); outline-offset:0; }
+    main { padding:20px 18px 92px; }
+    .add-signature { display:grid; place-items:center; width:34px; height:34px; margin:0 0 10px auto; border:1px solid var(--button-bg); border-radius:0; color:var(--button-ink); background:var(--button-bg); font-size:24px; line-height:1; }
+    .add-signature:hover, .add-signature:focus-visible { border-color:var(--red); background:var(--red); outline:none; }
+    .feedback-button { flex:0 0 auto; min-height:30px; padding:0 10px; border:1px solid var(--control-border); color:var(--control-ink); background:var(--control-bg); font-size:11px; }
+    .feedback-button:hover, .feedback-button:focus-visible { border-color:var(--red); color:#fff; background:var(--red); outline:none; }
+    .step { display:block; margin-bottom:6px; color:var(--red); font-size:9px; font-weight:800; letter-spacing:.15em; }
+    button { border:0; border-radius:0; font:inherit; font-weight:700; cursor:pointer; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .preview { position:relative; width:100%; height:200px; padding:12px; overflow:hidden; border:1px solid var(--control-border); border-radius:0; background:#fff; box-shadow:none; color:#090909; text-align:left; transition:border-color .15s, box-shadow .15s; }
+    .preview.ready:hover, .preview.ready:focus-visible { border:1px solid var(--red); box-shadow:0 0 0 2px rgba(225,0,0,.12); outline:none; }
+    .preview.ready { cursor:pointer; }
+    .preview[aria-disabled="true"] { cursor:wait; }
+    .signature-preview-content { display:inline-block; min-width:470px; transform-origin:top left; user-select:none; -webkit-user-select:none; -ms-user-select:none; pointer-events:none; }
+    .signature-preview-content img { max-width:100%; height:auto; -webkit-user-drag:none; }
+    .signature-preview-content p { margin:0 0 12px; }
+    .custom-editor, .custom-signature-card { margin-top:18px; }
+    .custom-editor { padding:14px; border:1px solid var(--line); border-radius:0; background:var(--surface); }
+    .rich-editor { width:100%; min-height:180px; max-height:360px; padding:10px 11px; overflow:auto; border:1px solid var(--control-border); border-radius:0; background:#fff; color:#090909; font:12pt/1.35 Aptos,Arial,sans-serif; }
+    .rich-editor:empty::before { color:#999; content:attr(data-placeholder); pointer-events:none; }
+    .rich-editor:focus { border-color:var(--red); box-shadow:0 0 0 2px rgba(225,0,0,.12); outline:none; }
+    .rich-editor img { max-width:100%; height:auto; }
+    .editor-actions { display:flex; gap:8px; margin-top:12px; }
+    .editor-actions button, .context-menu button { min-height:38px; padding:0 13px; }
+    .primary-action { color:#fff; background:var(--red); }
+    .secondary-action { border:1px solid var(--control-border); background:var(--control-bg); color:var(--control-ink); }
+    .custom-signature-title { display:flex; align-items:center; gap:8px; margin:0 0 7px; font-size:12px; font-weight:700; }
+    .default-badge { padding:3px 6px; border-radius:10px; color:#fff; background:var(--red); font-size:9px; }
+    .context-menu { position:fixed; z-index:20; min-width:185px; padding:6px; border:1px solid var(--control-border); border-radius:0; background:var(--control-bg); box-shadow:0 8px 25px rgba(0,0,0,.28); }
+    .context-menu button { display:block; width:100%; border-radius:0; background:var(--control-bg); color:var(--control-ink); font-weight:400; text-align:left; }
+    .context-menu button:hover, .context-menu button:focus-visible { color:#fff; background:var(--red); outline:none; }
+    .field + .field { margin-top:22px; }
+    .field.nested-field { margin-left:28px; padding-left:12px; border-left:2px solid var(--line); }
+    #internal-signature-text { display:block; width:100%; padding:10px; resize:vertical; font:inherit; color:var(--control-ink); background:var(--control-bg); border:1px solid var(--control-border); }
+    label { display:block; margin-bottom:8px; font-size:13px; font-weight:700; }
+    select, input[type="text"] { width:100%; min-height:42px; padding:0 11px; border:1px solid var(--control-border); border-radius:0; background:var(--control-bg); color:var(--control-ink); font:inherit; }
+    select:focus, input[type="text"]:focus { border-color:var(--red); box-shadow:0 0 0 2px rgba(225,0,0,.12); outline:none; }
+    .checkbox-row { display:flex; align-items:center; gap:10px; margin:0; cursor:pointer; }
+    .checkbox-row input { width:18px; height:18px; margin:0; accent-color:var(--red); }
+    .checkbox-row span { font-size:13px; font-weight:700; }
+    [hidden] { display:none !important; }
+    .hint { margin:12px 0 0; color:var(--muted); font-size:11px; line-height:1.5; }
+    .inline-link { color:var(--red); font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+    .inline-link:hover, .inline-link:focus-visible { color:var(--ink); outline:none; }
+    .validation-warnings { margin:10px 0 0; color:#c00000; font-size:11px; line-height:1.45; }
+    .validation-warnings p { margin:3px 0 0; }
+    .access-denied { margin:0; padding:18px; border-left:3px solid var(--red); background:var(--surface); color:var(--ink); font-size:14px; font-weight:700; line-height:1.5; }
+    .status-footer { position:fixed; inset:auto 0 0; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--footer-bg); }
+    .status-footer p { margin:0; color:var(--muted); font-size:10px; line-height:1.4; }
+    .footer-inner { display:flex; align-items:center; gap:12px; max-width:560px; margin:0 auto; }
+    #taskpane-view .footer-inner { flex-direction:column; align-items:stretch; gap:8px; }
+    .footer-actions { display:flex; justify-content:flex-end; gap:8px; }
+    .footer-actions a { display:inline-flex; align-items:center; margin-right:auto; font-weight:700; text-decoration:none; }
+    #taskpane-view main { padding-bottom:150px; }
+    .info-content { max-width:560px; margin:auto; font-size:13px; line-height:1.6; }
+    .info-content h2 { font-size:16px; margin:22px 0 8px; }
+    .info-content p { margin:8px 0; }
+    .info-content article { border-bottom:1px solid var(--line); padding-bottom:12px; }
+    .info-content ul { padding-left:20px; }
+    .info-version { color:var(--muted); font-size:11px; }
+    #status { min-width:0; }
+    #settings-status { flex:1; }
+    #close-button { display:none; min-height:40px; padding:0 16px; border:1px solid var(--red); color:#fff; background:var(--red); font-size:13px; }
+    html[data-mobile="true"] #settings-view main { max-width:560px; margin:0 auto; padding-bottom:110px; }
+    html[data-mobile="true"] #settings-back { display:none; }
+    html[data-mobile="true"] #close-button { display:block; }
+    .help .lead { font-size:14px; }
+    .help section { padding-top:4px; scroll-margin-top:12px; }
+    .help ol, .help ul { padding-left:20px; margin:8px 0; }
+    .help li { margin:4px 0; }
+    .help .note { padding:10px 12px; border-left:3px solid var(--red); background:var(--hover); color:var(--ink); }
+    .toc { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 6px; }
+    .toc a { padding:6px 10px; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:12px; }
+    .toc a:hover, .toc a:focus-visible { border-color:var(--red); color:var(--red); outline:none; }
+    .settings-list { margin:10px 0; }
+    .settings-list dt { font-weight:700; margin-top:10px; }
+    .settings-list dd { margin:2px 0 0; }
+    .help details { border:1px solid var(--line); margin:8px 0; }
+    .help summary { padding:10px 12px; cursor:pointer; font-weight:700; }
+    .help details p { margin:0; padding:0 12px 12px; }
+    :root[data-client-theme="gray"] .help .note, :root[data-client-theme="dark"] .help .note { background:rgba(255,255,255,.08); }
+  </style>
+</head>
+<body>
+  <section id="help-view" class="route-view">
+    <header>
+      <div class="logo-frame" aria-hidden="true"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABKVBMVEUAAADgAADfAAD/AADiAADhAADhAADiAADhAADYAADhAADiAADgAADhAADkAADhAADgAADhAADhAAD/AADiAADhAADgAADlAADhAADhAADgAADhAADgAADhAAD/AADhAADhAADkAADbAADhAADhAADdAADhAADiAADhAADhAADhAADhAADmAADgAADgAADgAADiAADhAADhAADhAADgAADhAADgAADhAADhAADjAADhAADhAADiAADhAADgAADgAADhAADjAADhAADfAADiAADiAADhAADhAADhAADiAADhAADhAADiAADhAADhAADgAADgAADhAADiAADhAADhAADcAADhAADfAADhAADhAADgAAD/AADjAADiAADiAADjAADjAADhAAD///+ZudeEAAAAYXRSTlMAGUAEI/CwlDMN8Zxs9hPTc0PcAq3iSh3740m1hX8B2v4mB+j8HniMXKq77grIZDHQnzv3UqGmd8El/foa3lO3fgmXOINHhvMiUMM8LNaBa8D4aVTyFnAIuZpLAzZGPi0SEn2rxQAAAAFiS0dEYiu5HTwAAAAJcEhZcwAAAdEAAAHRAQyRTPMAAAAHdElNRQflDA8OIxS5I1PQAAABCUlEQVQ4y2NgoDNgZGLGK8/CmsiGVwF7YmIiBx55Ti6gAm48CniA8om8fLgV8IMUJArglBcEyycKCeNSIAKUFQViMRzy4hKJiZJSQAXSOBTIAOVk5eQTExUUscorKScmqqgyqAGVqWNVoAGU4dLU1AJS2jrYFOgmIoAeFnl9JPlEAywKDJEVJBphyPMZA4VNOEDAFMgyw1BgDhS1gDAtrRITrW3Q5IVtgQrsoBx7INuBgRzg6CSOzHV2cUVT4Jbo7uYBU+zplZho5Y0i72MN8qCvoZ+/uXpAINi3QSgKgkMS0YB8KKoV4tzWyNKiYeEYzmQMi4AaIxQZFY3dK9HiMbFx8QlkBQO5AADiCU4jdj6PHwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMS0xMi0xNVQxNDozNToyMCswMDowMJfACAgAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjEtMTItMTVUMTQ6MzU6MjArMDA6MDDmnbC0AAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==" alt=""></div>
+      <h1>Hilfe</h1>
+      <a class="nav-link" href="taskpane.html" aria-label="Zurück zur Signatur" title="Zurück">&#8592;</a>
+    </header>
+    <main class="info-content help">
+      <p class="lead">Das Add-In fügt deine Attensam-Signatur automatisch in E-Mails ein – mit deinen aktuellen Daten aus Microsoft 365. Hier findest du alles Wichtige auf einen Blick.</p>
+
+      <nav class="toc" aria-label="Inhalt">
+        <a href="#einfuegen">Signatur einfügen</a>
+        <a href="#einstellungen">Einstellungen</a>
+        <a href="#automatisch">Automatisch einfügen</a>
+        <a href="#intern">Interne E-Mails</a>
+        <a href="#absender">Anderer Absender</a>
+        <a href="#abwesenheit">Abwesenheit</a>
+        <a href="#mobil">Outlook Mobile</a>
+        <a href="#name" data-role="NameChange" hidden>Eigener Name</a>
+        <a href="#standorte" data-role="CityChange" hidden>Standorte</a>
+        <a href="#vip" data-role="VIP" hidden>Eigene Signaturen</a>
+        <a href="#probleme">Probleme lösen</a>
+      </nav>
+
+      <section id="einfuegen">
+        <h2>Signatur einfügen</h2>
+        <p><strong>Automatisch:</strong> Bei neuen E-Mails wird die Signatur von selbst eingefügt – du musst nichts tun.</p>
+        <p><strong>Von Hand:</strong></p>
+        <ol>
+          <li>Öffne in einer E-Mail das Add-In „Attensam Signatur“.</li>
+          <li>Warte kurz, bis die Vorschau erscheint.</li>
+          <li>Klicke auf die Vorschau – die Signatur wird eingefügt bzw. ersetzt.</li>
+        </ol>
+        <p class="note">Fehlen Daten in deinem Profil (z. B. Mobilnummer), siehst du einen Hinweis im Add-In. Bitte wende dich dann an die EDV – der Hinweis selbst wird nie mitgesendet.</p>
+      </section>
+
+      <section id="einstellungen">
+        <h2>Einstellungen</h2>
+        <p><strong>Öffnen:</strong> Klicke mit der rechten Maustaste auf die Vorschau und wähle „Einstellungen“. In Outlook Mobile tippst du auf die Add-In-Schaltfläche (siehe <a class="inline-link" href="#mobil">Outlook Mobile</a>).</p>
+        <p>Jede Änderung wird sofort gespeichert und die bereits eingefügte Signatur passt sich direkt an. Deine Einstellungen gelten auf allen Geräten.</p>
+        <p>Ganz unten in den Einstellungen setzt „Auf Grundeinstellungen zurücksetzen“ alles auf die Ausgangswerte zurück (zur Sicherheit mit einem zweiten Klick bestätigen).</p>
+        <dl class="settings-list">
+          <dt>Grußformel</dt><dd>Keine, „Mit freundlichen Grüßen“, „Freundliche Grüße“, „LG“ oder eine eigene. Dazu wählst du, wie viele Leerzeilen davor und danach stehen.</dd>
+          <dt>Nummer anzeigen</dt><dd>Welche Telefonnummern in der Signatur stehen, z. B. Handy und Festnetz oder nur Handy.</dd>
+          <dt>Mobile Nutzung</dt><dd>Fügt in Outlook Mobile den Hinweis „Wurde über Outlook Mobile versendet.“ hinzu – auf Wunsch mit eigenem Text.</dd>
+          <dt>Vertraulichkeit</dt><dd>Fügt den Vertraulichkeitshinweis unter der Signatur ein, auf Wunsch auch auf Englisch.</dd>
+          <dt>Schriftgröße</dt><dd>Größe der Schrift in der Signatur (8 bis 14, Standard 12). Logo und Banner bleiben gleich groß.</dd>
+        </dl>
+      </section>
+
+      <section id="automatisch">
+        <h2>Automatisch einfügen</h2>
+        <dl class="settings-list">
+          <dt>Neue E-Mails</dt><dd>erhalten immer automatisch eine Signatur.</dd>
+          <dt>Antworten / Weiterleitungen</dt><dd>je nach Häkchen bei „Automatisches Einfügen bei Antworten“ bzw. „… Weiterleitungen“.</dd>
+          <dt>Besprechungen</dt><dd>mit „Automatisches Einfügen bei Besprechungen“ auch in neuen Terminen, die du organisierst. Der Teams-Link bleibt unverändert.</dd>
+          <dt>Signatur nicht einfügen</dt><dd>schaltet das automatische Einfügen auf diesem Gerätetyp ganz aus („Signatur nicht einfügen“ am Computer, „Signatur auf Handy nicht einfügen“ in Outlook Mobile). Die Signatur wird dabei sofort entfernt bzw. wieder eingefügt.</dd>
+          <dt>ASE-Mails</dt><dd>Mit „Bei ASE generierten Mails keine Signatur einfügen“ bekommen automatisch erzeugte Mails (Betreff beginnt z. B. mit „Ihre Objektinformation - “) am Computer keine Signatur.</dd>
+        </dl>
+      </section>
+
+      <section id="intern">
+        <h2>Interne E-Mails</h2>
+        <p>Für Mails an Kolleginnen und Kollegen reicht oft eine kurze Signatur wie „LG Peter“.</p>
+        <ol>
+          <li>Setze das Häkchen bei „Signatur bei internen Emails nicht einfügen“.</li>
+          <li>Trage unter „Signatur für interne E-Mails“ deinen Kurztext ein (leer = gar keine Signatur).</li>
+          <li>Soll das auch für neue E-Mails gelten, setze zusätzlich „Auch bei neuen Mails nicht einfügen“.</li>
+        </ol>
+        <p>Sind <strong>nur interne</strong> Empfänger eingetragen, wird die kurze Signatur verwendet. Kommt ein externer Empfänger dazu, wechselt die Signatur automatisch zur vollständigen – und zurück, wenn er wieder entfernt wird. Spätestens beim Senden wird noch einmal geprüft, ob die Signatur zu den Empfängern passt.</p>
+      </section>
+
+      <section id="absender">
+        <h2>Anderer Absender</h2>
+        <p>Wählst du im Feld „Von“ eine andere Adresse, passt sich die Signatur an:</p>
+        <ul>
+          <li><strong>Für eine andere Person:</strong> deine Signatur mit dem Zusatz „im Auftrag von …“.</li>
+          <li><strong>Team-Postfächer</strong> (z. B. EDV, Office, Marketing): eine feste Vorlage des jeweiligen Teams.</li>
+        </ul>
+        <p>Im Add-In siehst du dann oben die Signatur für den Absender und darunter deine eigene. Per Rechtsklick → „Als Standard festlegen“ legst du fest, welche davon für diese Absenderadresse künftig automatisch verwendet wird.</p>
+      </section>
+
+      <section id="abwesenheit">
+        <h2>Abwesenheit &amp; Weiterleitung</h2>
+        <p>Über den <strong>Umschlag-Button</strong> oben im Add-In (oder beim Lesen einer E-Mail über „Abwesenheit“) richtest du ein:</p>
+        <ul>
+          <li><strong>Automatische Antworten:</strong> Einschalten, Text eingeben und bei Bedarf einen Zeitraum wählen. Jeder Absender bekommt die Antwort einmal.</li>
+          <li><strong>Signatur einfügen:</strong> Fügt deine Signatur in die Antwort ein. Kollegen bekommen deine interne Signatur, externe Personen die volle Signatur. Nochmal klicken ersetzt sie.</li>
+          <li><strong>Externe Personen:</strong> Ohne eigene externe Antwort bekommen sie denselben Text wie Kollegen – dann wird überall die volle Signatur eingefügt.</li>
+          <li><strong>Weiterleitung:</strong> Eingehende E-Mails gehen an eine Kollegin oder einen Kollegen (nur Attensam-Adressen). Mit „Eine Kopie im Posteingang behalten“ bleibt die E-Mail auch bei dir.</li>
+        </ul>
+        <p class="note">Erst mit „Speichern“ werden die Änderungen übernommen. Nach Änderungen der Signatur-Einstellungen bitte „Signatur einfügen“ nochmal klicken und speichern – die Abwesenheitsnotiz aktualisiert sich nicht von selbst.</p>
+      </section>
+
+      <section id="mobil">
+        <h2>Outlook Mobile</h2>
+        <ul>
+          <li>Die Signatur wird auch am Handy automatisch eingefügt – mit denselben Einstellungen wie am Computer.</li>
+          <li>Die Einstellungen öffnest du beim <strong>Lesen</strong> einer E-Mail über die Add-In-Schaltfläche „Attensam Signatur“. Während du schreibst, zeigt Outlook Mobile keine Add-Ins an.</li>
+          <li class="role-line" data-role="VIP CityChange" hidden>Hast du eigene Signaturen oder Standorte, siehst du zuerst eine Liste aller Signaturen. <strong>Lange drücken</strong> auf eine Vorschau öffnet die Optionen.</li>
+        </ul>
+      </section>
+
+      <section id="name" data-role="NameChange" hidden>
+        <h2>Eigener Name</h2>
+        <p>In den Einstellungen kannst du unter „Vorname“ und „Nachname“ eine andere Schreibweise für deine Signatur eintragen, z. B. einen Rufnamen. Leere Felder verwenden die Daten aus deinem Microsoft-365-Profil – das Profil selbst wird nicht geändert.</p>
+      </section>
+
+      <section id="standorte" data-role="CityChange" hidden>
+        <h2>Standorte</h2>
+        <p>Du kannst Signaturen mit der Adresse anderer Standorte verwenden.</p>
+        <ol>
+          <li>Klicke oben auf das <strong>Gebäude-Symbol</strong> und hake die Standorte an, die du brauchst.</li>
+          <li>Die gewählten Standorte erscheinen als eigene Vorschauen – ein Klick fügt sie ein.</li>
+          <li>Rechtsklick (am Handy: lange drücken) → „Als Standard festlegen“: Dieser Standort wird dann automatisch eingefügt.</li>
+        </ol>
+        <p>Jeder Standort kann eigene Einstellungen haben. Solange du für einen Standort nichts änderst, gelten die Einstellungen der Standard-Signatur. Mit „Einstellungen der Standard-Signatur übernehmen“ setzt du einen Standort wieder darauf zurück.</p>
+      </section>
+
+      <section id="vip" data-role="VIP" hidden>
+        <h2>Eigene Signaturen</h2>
+        <p>Du kannst bis zu <strong>drei</strong> eigene Signaturen anlegen, z. B. eine kurze für unterwegs.</p>
+        <ol>
+          <li>Klicke oben auf das <strong>Plus-Symbol</strong> (auch in Outlook Mobile verfügbar).</li>
+          <li>Gib einen Titel und die Signatur ein. Platzhalter wie {FirstName} oder {Mobile} werden automatisch mit deinen Daten gefüllt. <a class="inline-link" href="placeholders.html">Alle Platzhalter anzeigen</a></li>
+          <li>Speichern – die neue Signatur erscheint als Vorschau.</li>
+        </ol>
+        <p>Über Rechtsklick (am Handy: lange drücken) kannst du eine Signatur bearbeiten, löschen, als Standard festlegen oder ihre Einstellungen öffnen. Neue Signaturen verwenden die Einstellungen der Standard-Signatur, bis du eigene speicherst; mit „Einstellungen der Standard-Signatur übernehmen“ geht es wieder zurück.</p>
+      </section>
+
+      <section id="probleme">
+        <h2>Probleme lösen</h2>
+        <details>
+          <summary>Es wird keine Signatur eingefügt</summary>
+          <p>Öffne das Add-In einmal in einer E-Mail – dabei werden deine Daten geladen. Prüfe außerdem, ob „Signatur nicht einfügen“ in den Einstellungen ausgeschaltet ist.</p>
+        </details>
+        <details>
+          <summary>Änderungen kommen auf einem anderen Gerät nicht an</summary>
+          <p>Das Add-In holt sich beim Öffnen automatisch den neuesten Stand. Hilft das nicht, schließe Outlook auf dem Gerät ganz und öffne es neu (am Handy: App aus der Übersicht wischen).</p>
+        </details>
+        <details>
+          <summary>Die Signatur hat kein Logo und keinen Banner</summary>
+          <p>Die E-Mail ist im Nur-Text-Format – das passiert z. B. bei Antworten auf Nur-Text-Mails. Dann wird die Signatur als Text eingefügt. Für Logo und Banner die Nachricht über „Text formatieren“ → „HTML“ umstellen und die Signatur erneut einfügen.</p>
+        </details>
+        <details>
+          <summary>Nach einem Update sieht noch alles aus wie vorher</summary>
+          <p>Das Add-In lädt neue Versionen beim Öffnen selbst nach. Falls nicht: Outlook neu starten. Was sich geändert hat, steht unter „Neuigkeiten“.</p>
+        </details>
+        <details>
+          <summary>Nach einer Passwortänderung erscheint eine Anmeldung</summary>
+          <p>Das ist normal: Melde dich einmal neu an, danach funktioniert alles wie gewohnt.</p>
+        </details>
+        <details>
+          <summary>Etwas funktioniert nicht</summary>
+          <p>Bei Fehlern erscheint unten im Add-In die Schaltfläche „Fehler“ mit einem Protokoll, das du kopieren kannst. Schick es zusammen mit einer kurzen Beschreibung über „Feedback“ (Kategorie „Fehler“) – die Nachricht wird ohne Signatur mit deinem Konto versendet.</p>
+        </details>
+      </section>
+    </main>
+  </section>
+</body>
+</html>

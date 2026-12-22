@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="de" data-build="fd6814a1c8">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Attensam Signatur</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABKVBMVEUAAADgAADfAAD/AADiAADhAADhAADiAADhAADYAADhAADiAADgAADhAADkAADhAADgAADhAADhAAD/AADiAADhAADgAADlAADhAADhAADgAADhAADgAADhAAD/AADhAADhAADkAADbAADhAADhAADdAADhAADiAADhAADhAADhAADhAADmAADgAADgAADgAADiAADhAADhAADhAADgAADhAADgAADhAADhAADjAADhAADhAADiAADhAADgAADgAADhAADjAADhAADfAADiAADiAADhAADhAADhAADiAADhAADhAADiAADhAADhAADgAADgAADhAADiAADhAADhAADcAADhAADfAADhAADhAADgAAD/AADjAADiAADiAADjAADjAADhAAD///+ZudeEAAAAYXRSTlMAGUAEI/CwlDMN8Zxs9hPTc0PcAq3iSh3740m1hX8B2v4mB+j8HniMXKq77grIZDHQnzv3UqGmd8El/foa3lO3fgmXOINHhvMiUMM8LNaBa8D4aVTyFnAIuZpLAzZGPi0SEn2rxQAAAAFiS0dEYiu5HTwAAAAJcEhZcwAAAdEAAAHRAQyRTPMAAAAHdElNRQflDA8OIxS5I1PQAAABCUlEQVQ4y2NgoDNgZGLGK8/CmsiGVwF7YmIiBx55Ti6gAm48CniA8om8fLgV8IMUJArglBcEyycKCeNSIAKUFQViMRzy4hKJiZJSQAXSOBTIAOVk5eQTExUUscorKScmqqgyqAGVqWNVoAGU4dLU1AJS2jrYFOgmIoAeFnl9JPlEAywKDJEVJBphyPMZA4VNOEDAFMgyw1BgDhS1gDAtrRITrW3Q5IVtgQrsoBx7INuBgRzg6CSOzHV2cUVT4Jbo7uYBU+zplZho5Y0i72MN8qCvoZ+/uXpAINi3QSgKgkMS0YB8KKoV4tzWyNKiYeEYzmQMi4AaIxQZFY3dK9HiMbFx8QlkBQO5AADiCU4jdj6PHwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMS0xMi0xNVQxNDozNToyMCswMDowMJfACAgAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjEtMTItMTVUMTQ6MzU6MjArMDA6MDDmnbC0AAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==">
+  <script>
+    const route = new URLSearchParams(window.location.search);
+    if (route.get("view") === "help") window.location.replace("hilfe.html");
+    document.documentElement.dataset.view = ["settings", "help", "news", "errors", "cities", "away"].includes(route.get("view")) ? route.get("view") : "taskpane";
+    document.documentElement.dataset.mobile = route.get("mobile") === "1" ? "true" : "false";
+  </script>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script defer src="taskpane.js?rev=fd6814a1c8"></script>
+  <style>
+    :root { color-scheme:light; --red:#e10000; --ink:#090909; --muted:#666; --line:#d2d2d2; --paper:#f7f7f7; --surface:#fff; --control-bg:#fff; --control-ink:#090909; --control-border:#aaa; --hover:#f1f1f1; --footer-bg:rgba(255,255,255,.98); --button-bg:#090909; --button-ink:#fff; }
+    :root[data-client-theme="dark"] { color-scheme:dark; --ink:#f2f2f2; --muted:#b8b8b8; --line:#4a4a4a; --paper:#111; --surface:#222; --control-bg:#2b2b2b; --control-ink:#f5f5f5; --control-border:#656565; --hover:#333; --footer-bg:rgba(28,28,28,.98); --button-bg:#ededed; --button-ink:#111; }
+    /* Classic Outlook "Dark Gray" (Dunkelgrau): dark grey pane, light grey header,
+       footer and controls. Text colour follows the surface it sits on. */
+    :root[data-client-theme="gray"] { color-scheme:dark; --ink:#ffffff; --muted:#f0f0f0; --line:#8c8c8c; --paper:#666666; --surface:#d4d4d4; --control-bg:#f7f7f7; --control-ink:#141414; --control-border:#7a7a7a; --hover:#e3e3e3; --footer-bg:#d4d4d4; --button-bg:#1f1f1f; --button-ink:#ffffff; }
+    :root[data-client-theme="gray"] header, :root[data-client-theme="gray"] .status-footer, :root[data-client-theme="gray"] .custom-editor, :root[data-client-theme="gray"] .access-denied, :root[data-client-theme="gray"] .context-menu { --ink:#141414; --muted:#3a3a3a; --line:#9e9e9e; --hover:#c2c2c2; color:var(--ink); }
+    :root[data-client-theme="gray"] .step, :root[data-client-theme="gray"] .inline-link { color:#ffc9c9; }
+    :root[data-client-theme="gray"] .validation-warnings, :root[data-client-theme="gray"] .status.error { color:#ffd6d6; }
+    :root[data-client-theme="gray"] header .eyebrow, :root[data-client-theme="gray"] .status-footer .status.error { color:#b00000; }
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-client-theme="light"]) { color-scheme:dark; --ink:#f2f2f2; --muted:#b8b8b8; --line:#4a4a4a; --paper:#111; --surface:#222; --control-bg:#2b2b2b; --control-ink:#f5f5f5; --control-border:#656565; --hover:#333; --footer-bg:rgba(28,28,28,.98); --button-bg:#ededed; --button-ink:#111; }
+    }
+    * { box-sizing:border-box; }
+    body { min-height:100vh; margin:0; color:var(--ink); background:var(--paper); font-family:Inter,"Segoe UI",Arial,sans-serif; }
+    .route-view { display:none; }
+    html[data-view="taskpane"] #taskpane-view,
+    html[data-view="settings"] #settings-view,
+    html[data-view="help"] #help-view,
+    html[data-view="news"] #news-view,
+    html[data-view="errors"] #errors-view,
+    html[data-view="cities"] #cities-view { display:block; }
+    html[data-view="away"] #away-view { display:block; }
+    #away-view main { max-width:620px; margin:0 auto; padding:18px 18px 120px; }
+    #away-view h2 { margin:26px 0 10px; }
+    #away-view h2:first-of-type { margin-top:4px; }
+    #away-view input[type="email"], #away-view input[type="datetime-local"] { width:100%; min-height:40px; padding:0 10px; border:1px solid var(--control-border); border-radius:0; background:var(--control-bg); color:var(--control-ink); font:inherit; }
+    #away-view input[aria-invalid="true"], #away-view .rich-editor[aria-invalid="true"] { border-color:var(--red); }
+    .away-dates { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-top:10px; }
+    #away-view .away-dates .field { margin:0; min-width:0; }
+    .away-dates input { min-width:0; }
+    #away-view .field > label:not(.checkbox-row) { display:block; margin-bottom:6px; font-size:13px; font-weight:700; }
+    #away-view .nested-field { margin-top:12px; }
+    #away-view .nested-field > * + *, #away-external-fields > * + * { margin-top:12px; }
+    #away-view .nested-field .field + .checkbox-row { margin-top:16px; }
+    #away-view .checkbox-row + .hint { margin-top:6px; }
+    .away-toolbar { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:4px; }
+    .away-toolbar button, .away-link-bar button { min-height:30px; padding:0 9px; border:1px solid var(--control-border); border-radius:0; background:var(--control-bg); color:var(--control-ink); font-size:12px; cursor:pointer; }
+    .away-toolbar button:hover, .away-link-bar button:hover { border-color:var(--red); color:var(--red); }
+    .away-toolbar .away-signature-button { margin-left:auto; font-weight:700; }
+    .away-link-bar { display:flex; gap:4px; margin-bottom:4px; }
+    .away-link-bar[hidden] { display:none; }
+    .away-link-bar input { flex:1; min-height:30px; padding:0 8px; border:1px solid var(--control-border); background:var(--control-bg); color:var(--control-ink); font:inherit; }
+    .away-error { min-height:0; margin:4px 0 0; color:var(--red); font-size:12px; font-weight:700; }
+    .away-error:empty { display:none; }
+    #away-view .rich-editor { min-height:140px; }
+    #away-account.warn { color:var(--red); font-weight:700; }
+    header { display:flex; align-items:center; gap:12px; min-height:72px; padding:15px 18px; background:var(--surface); border-bottom:3px solid var(--red); }
+    .logo-frame { display:grid; place-items:center; width:38px; height:34px; flex:0 0 auto; padding-right:12px; border-right:1px solid var(--line); }
+    .logo { display:block; width:24px; height:24px; object-fit:contain; }
+    .eyebrow { margin:0 0 2px; color:var(--red); font-size:9px; font-weight:800; letter-spacing:.16em; }
+    h1 { margin:0; color:var(--ink); font-size:18px; font-weight:600; }
+    h2 { margin:0; font-size:20px; font-weight:600; }
+    .nav-link { display:grid; place-items:center; width:36px; height:36px; margin-left:auto; padding:0; border:0; border-radius:0; color:var(--ink); background:transparent; font-size:21px; font-weight:400; line-height:1; text-decoration:none; }
+    #cities-button:not([hidden]) + .nav-link, #mobile-cities-button:not([hidden]) + .nav-link,
+    #custom-add-button:not([hidden]) + .nav-link, #mobile-add-button:not([hidden]) + .nav-link,
+    #away-button:not([hidden]) + .nav-link, #mobile-away-button:not([hidden]) + .nav-link { margin-left:0; }
+    button.nav-link { cursor:pointer; }
+    .nav-link:disabled { opacity:.35; cursor:default; }
+    .nav-link:disabled:hover { color:var(--ink); background:transparent; outline:none; }
+    #city-checkboxes { display:grid; gap:14px; margin-top:18px; }
+    #cities-view main { max-width:560px; margin:0 auto; padding:18px 18px 110px; }
+    .nav-link:hover, .nav-link:focus-visible { color:var(--red); background:var(--hover); outline:2px solid rgba(225,0,0,.18); outline-offset:0; }
+    main { padding:20px 18px 92px; }
+    .feedback-button { flex:0 0 auto; min-height:30px; padding:0 10px; border:1px solid var(--control-border); color:var(--control-ink); background:var(--control-bg); font-size:11px; }
+    .feedback-button:hover, .feedback-button:focus-visible { border-color:var(--red); color:#fff; background:var(--red); outline:none; }
+    .step { display:block; margin-bottom:6px; color:var(--red); font-size:9px; font-weight:800; letter-spacing:.15em; }
+    button { border:0; border-radius:0; font:inherit; font-weight:700; cursor:pointer; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .preview { position:relative; width:100%; height:200px; padding:12px; overflow:hidden; border:1px solid var(--control-border); border-radius:0; background:#fff; box-shadow:none; color:#090909; text-align:left; transition:border-color .15s, box-shadow .15s; }
+    .preview.ready:hover, .preview.ready:focus-visible { border:1px solid var(--red); box-shadow:0 0 0 2px rgba(225,0,0,.12); outline:none; }
+    .preview.ready { cursor:pointer; }
+    .preview[aria-disabled="true"] { cursor:wait; }
+    .signature-preview-content { display:inline-block; min-width:470px; transform-origin:top left; user-select:none; -webkit-user-select:none; -ms-user-select:none; pointer-events:none; }
+    .signature-preview-content img { max-width:100%; height:auto; -webkit-user-drag:none; }
+    .signature-preview-content p { margin:0 0 12px; }
+    .custom-editor, .custom-signature-card { margin-top:18px; }
+    .custom-editor { padding:14px; border:1px solid var(--line); border-radius:0; background:var(--surface); }
+    .rich-editor { width:100%; min-height:180px; max-height:360px; padding:10px 11px; overflow:auto; border:1px solid var(--control-border); border-radius:0; background:#fff; color:#090909; font:12pt/1.35 Aptos,Arial,sans-serif; }
+    .rich-editor:empty::before { color:#999; content:attr(data-placeholder); pointer-events:none; }
+    .rich-editor:focus { border-color:var(--red); box-shadow:0 0 0 2px rgba(225,0,0,.12); outline:none; }
+    .rich-editor img { max-width:100%; height:auto; }
+    .editor-actions { display:flex; gap:8px; margin-top:12px; }
+    .editor-actions button, .context-menu button { min-height:38px; padding:0 13px; }
+    .primary-action { color:#fff; background:var(--red); }
+    .secondary-action { border:1px solid var(--control-border); background:var(--control-bg); color:var(--control-ink); }
+    .reset-settings { display:grid; gap:8px; margin:28px 0 0; padding-top:14px; border-top:1px solid var(--line); }
+    .reset-settings #reset-settings-box { display:grid; gap:8px; }
+    .reset-settings #reset-settings-box[hidden] { display:none; }
+    .reset-settings p { margin:0; font-size:11px; color:var(--muted); }
+    .reset-settings button { justify-self:start; min-height:30px; padding:0 10px; font-size:11px; cursor:pointer; }
+    .custom-signature-title { display:flex; align-items:center; gap:8px; margin:0 0 7px; font-size:12px; font-weight:700; }
+    .default-badge { padding:3px 6px; border-radius:10px; color:#fff; background:var(--red); font-size:9px; }
+    .context-menu { position:fixed; z-index:20; min-width:185px; padding:6px; border:1px solid var(--control-border); border-radius:0; background:var(--control-bg); box-shadow:0 8px 25px rgba(0,0,0,.28); }
+    .context-menu button { display:block; width:100%; border-radius:0; background:var(--control-bg); color:var(--control-ink); font-weight:400; text-align:left; }
+    .context-menu button:hover, .context-menu button:focus-visible { color:#fff; background:var(--red); outline:none; }
+    .field + .field { margin-top:22px; }
+    .field.nested-field { margin-left:28px; padding-left:12px; border-left:2px solid var(--line); }
+    #internal-signature-text { display:block; width:100%; padding:10px; resize:vertical; font:inherit; color:var(--control-ink); background:var(--control-bg); border:1px solid var(--control-border); }
+    label { display:block; margin-bottom:8px; font-size:13px; font-weight:700; }
+    select, input[type="text"] { width:100%; min-height:42px; padding:0 11px; border:1px solid var(--control-border); border-radius:0; background:var(--control-bg); color:var(--control-ink); font:inherit; }
+    select:focus, input[type="text"]:focus { border-color:var(--red); box-shadow:0 0 0 2px rgba(225,0,0,.12); outline:none; }
+    .checkbox-row { display:flex; align-items:center; gap:10px; margin:0; cursor:pointer; }
+    .checkbox-row input { width:18px; height:18px; margin:0; accent-color:var(--red); }
+    .checkbox-row span { font-size:13px; font-weight:700; }
+    [hidden] { display:none !important; }
+    .hint { margin:12px 0 0; color:var(--muted); font-size:11px; line-height:1.5; }
+    .inline-link { color:var(--red); font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+    .inline-link:hover, .inline-link:focus-visible { color:var(--ink); outline:none; }
+    .validation-warnings { margin:10px 0 0; color:#c00000; font-size:11px; line-height:1.45; }
+    .validation-warnings p { margin:3px 0 0; }
+    .access-denied { margin:0; padding:18px; border-left:3px solid var(--red); background:var(--surface); color:var(--ink); font-size:14px; font-weight:700; line-height:1.5; }
+    .status-footer { position:fixed; inset:auto 0 0; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--footer-bg); }
+    .status-footer p { margin:0; color:var(--muted); font-size:10px; line-height:1.4; }
+    .footer-inner { display:flex; align-items:center; gap:12px; max-width:560px; margin:0 auto; }
+    #taskpane-view .footer-inner { flex-direction:column; align-items:stretch; gap:8px; }
+    .footer-actions { display:flex; justify-content:flex-end; gap:8px; }
+    .footer-actions a { display:inline-flex; align-items:center; margin-right:auto; font-weight:700; text-decoration:none; }
+    #taskpane-view main { padding-bottom:150px; }
+    .footer-actions #error-log-button { margin-right:0; }
+    #error-log { width:100%; min-height:300px; resize:vertical; font:12px/1.5 monospace; }
+    .error-log-actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+    .info-content { max-width:560px; margin:auto; font-size:13px; line-height:1.6; }
+    .info-content h2 { font-size:16px; margin:22px 0 8px; }
+    .info-content p { margin:8px 0; }
+    .info-content .current-version { font-weight:700; }
+    .info-content article { border-bottom:1px solid var(--line); padding-bottom:12px; }
+    .info-content ul { padding-left:20px; }
+    .info-version { color:var(--muted); font-size:11px; }
+    #status { min-width:0; }
+    #settings-status { flex:1; }
+    #close-button { display:none; min-height:40px; padding:0 16px; border:1px solid var(--red); color:#fff; background:var(--red); font-size:13px; }
+    html[data-mobile="true"] #settings-view main { max-width:560px; margin:0 auto; padding-bottom:110px; }
+    html[data-mobile="true"] #settings-back { display:none; }
+    html[data-mobile="true"] #settings-back.mobile-list-back { display:grid; }
+    html[data-mobile="true"] #mobile-signature-picker, html[data-mobile="true"] #mobile-custom-editor { max-width:560px; margin:0 auto; padding:18px 18px 110px; }
+    .mobile-signature-preview { position:relative; max-height:210px; padding:12px; overflow:hidden; border:1px solid var(--control-border); background:#fff; color:#090909; cursor:pointer; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation; }
+    .mobile-signature-preview .signature-preview-content { transform-origin:top left; pointer-events:none; }
+    .mobile-signature-preview:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+    .mobile-signature-preview .preview-empty { margin:0; color:#666; font-size:12px; }
+    #mobile-signature-menu button:disabled { opacity:.45; }
+    html[data-mobile="true"] #close-button { display:block; }
+    .easter-egg { display:none; align-self:flex-end; flex-shrink:0; margin:auto 0 0 auto; padding-top:24px; max-width:min(50ch,100%); color:var(--muted); font-size:12px; line-height:1.5; text-align:right; white-space:pre-line; word-break:normal; overflow-wrap:normal; hyphens:none; }
+    #signature-main:not([hidden]) { display:flex; flex-direction:column; min-height:calc(100vh - 72px); }
+    @media (min-width:480px) {
+      html[data-view="taskpane"] .easter-egg:not(:empty) { display:block; }
+    }
+  </style>
+</head>
+<body>
+  <section id="taskpane-view" class="route-view">
+    <header>
+      <div class="logo-frame" aria-hidden="true"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABKVBMVEUAAADgAADfAAD/AADiAADhAADhAADiAADhAADYAADhAADiAADgAADhAADkAADhAADgAADhAADhAAD/AADiAADhAADgAADlAADhAADhAADgAADhAADgAADhAAD/AADhAADhAADkAADbAADhAADhAADdAADhAADiAADhAADhAADhAADhAADmAADgAADgAADgAADiAADhAADhAADhAADgAADhAADgAADhAADhAADjAADhAADhAADiAADhAADgAADgAADhAADjAADhAADfAADiAADiAADhAADhAADhAADiAADhAADhAADiAADhAADhAADgAADgAADhAADiAADhAADhAADcAADhAADfAADhAADhAADgAAD/AADjAADiAADiAADjAADjAADhAAD///+ZudeEAAAAYXRSTlMAGUAEI/CwlDMN8Zxs9hPTc0PcAq3iSh3740m1hX8B2v4mB+j8HniMXKq77grIZDHQnzv3UqGmd8El/foa3lO3fgmXOINHhvMiUMM8LNaBa8D4aVTyFnAIuZpLAzZGPi0SEn2rxQAAAAFiS0dEYiu5HTwAAAAJcEhZcwAAAdEAAAHRAQyRTPMAAAAHdElNRQflDA8OIxS5I1PQAAABCUlEQVQ4y2NgoDNgZGLGK8/CmsiGVwF7YmIiBx55Ti6gAm48CniA8om8fLgV8IMUJArglBcEyycKCeNSIAKUFQViMRzy4hKJiZJSQAXSOBTIAOVk5eQTExUUscorKScmqqgyqAGVqWNVoAGU4dLU1AJS2jrYFOgmIoAeFnl9JPlEAywKDJEVJBphyPMZA4VNOEDAFMgyw1BgDhS1gDAtrRITrW3Q5IVtgQrsoBx7INuBgRzg6CSOzHV2cUVT4Jbo7uYBU+zplZho5Y0i72MN8qCvoZ+/uXpAINi3QSgKgkMS0YB8KKoV4tzWyNKiYeEYzmQMi4AaIxQZFY3dK9HiMbFx8QlkBQO5AADiCU4jdj6PHwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMS0xMi0xNVQxNDozNToyMCswMDowMJfACAgAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjEtMTItMTVUMTQ6MzU6MjArMDA6MDDmnbC0AAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==" alt=""></div>
+      <div><p class="eyebrow">ATTENSAM</p><h1>Signatur</h1></div>
+      <a id="main-settings-link" class="nav-link" href="taskpane.html?view=settings&amp;signature=standard" aria-label="Einstellungen öffnen" title="Einstellungen" hidden>&#9881;</a>
+      <a id="cities-button" class="nav-link" href="taskpane.html?view=cities" aria-label="Standorte auswählen" title="Standorte" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V21"/><path d="M15 9.5h3a1 1 0 0 1 1 1V21"/><path d="M3 21h18"/><path d="M8.5 7.5h1M11 7.5h1M8.5 11h1M11 11h1M8.5 14.5h1M11 14.5h1" stroke-linecap="round"/><path d="M9.5 21v-3h2v3"/></svg></a>
+      <button id="custom-add-button" class="nav-link" type="button" aria-label="Benutzerdefinierte Signatur hinzufügen" title="Benutzerdefinierte Signatur hinzufügen" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3.5v5h5"/><path d="M12 11.5v6M9 14.5h6"/></svg></button>
+      <a id="away-button" class="nav-link" href="taskpane.html?view=away" aria-label="Abwesenheit und Weiterleitung" title="Abwesenheit" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 6.5l8 6 8-6"/><path d="M15.5 21.5a3.5 3.5 0 1 1 4-3.4"/><path d="M19.5 16v2.2h-2.2"/></svg></a>
+      <a class="nav-link" href="hilfe.html" aria-label="Hilfe öffnen" title="Hilfe"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/></svg></a>
+    </header>
+    <main id="signature-main" hidden>
+      <section>
+        <div id="standard-signature-title" class="custom-signature-title" hidden>Standard Signatur</div>
+        <div id="signature-button" class="preview" role="button" tabindex="-1" aria-disabled="true" aria-label="Signatur in Outlook einfügen">
+          <div id="signature-preview" class="signature-preview-content">Vorlage wird geladen …</div>
+        </div>
+        <article id="own-signature" class="custom-signature-card" hidden></article>
+        <div id="city-signatures" hidden></div>
+        <div id="profile-warnings" class="validation-warnings" role="alert" hidden></div>
+        <div id="custom-editor" class="custom-editor" hidden>
+          <div class="field"><label for="custom-signature-title">Titel</label><input id="custom-signature-title" type="text" maxlength="80" autocomplete="off" placeholder="z. B. Messe-Signatur"></div>
+          <div class="field"><label for="custom-signature-html">Signatur</label><div id="custom-signature-html" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Signatur hier eingeben oder aus Outlook einfügen"></div></div>
+          <div class="editor-actions"><button id="custom-save-button" class="primary-action" type="button">Speichern</button><button id="custom-cancel-button" class="secondary-action" type="button">Abbrechen</button></div>
+          <p class="hint">Maximal 3 benutzerdefinierte Signaturen sind erlaubt. <a class="inline-link" href="placeholders.html" aria-label="Liste der Profilplatzhalter öffnen">Profilplatzhalter</a></p>
+        </div>
+        <div id="custom-signatures" aria-live="polite"></div>
+        <div id="signature-context-menu" class="context-menu" role="menu" hidden>
+          <button id="open-signature-settings" type="button" role="menuitem">Einstellungen</button>
+          <button id="set-default-signature" type="button" role="menuitem">Als Standard festlegen</button>
+          <button id="edit-custom-signature" type="button" role="menuitem">Signatur bearbeiten</button>
+          <button id="delete-custom-signature" type="button" role="menuitem">Signatur löschen</button>
+        </div>
+      </section>
+      <p id="easter-egg" class="easter-egg"></p>
+    </main>
+    <main id="taskpane-access-denied" hidden>
+      <p class="access-denied">Sie haben keinen Zugriff auf dieses Add-In, bitte EDV kontaktieren!</p>
+    </main>
+    <footer class="status-footer">
+      <div class="footer-inner">
+        <div class="footer-actions">
+          <a class="feedback-button" href="taskpane.html?view=news">Neuigkeiten</a>
+          <a id="error-log-button" class="feedback-button" href="taskpane.html?view=errors" hidden>Fehler</a>
+          <button id="feedback-button" class="feedback-button" type="button" disabled hidden>Feedback</button>
+        </div>
+        <p id="status" role="status" aria-live="polite">App wird geladen...</p>
+      </div>
+    </footer>
+  </section>
+
+  <section id="settings-view" class="route-view">
+    <header>
+      <div class="logo-frame" aria-hidden="true"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABKVBMVEUAAADgAADfAAD/AADiAADhAADhAADiAADhAADYAADhAADiAADgAADhAADkAADhAADgAADhAADhAAD/AADiAADhAADgAADlAADhAADhAADgAADhAADgAADhAAD/AADhAADhAADkAADbAADhAADhAADdAADhAADiAADhAADhAADhAADhAADmAADgAADgAADgAADiAADhAADhAADhAADgAADhAADgAADhAADhAADjAADhAADhAADiAADhAADgAADgAADhAADjAADhAADfAADiAADiAADhAADhAADhAADiAADhAADhAADiAADhAADhAADgAADgAADhAADiAADhAADhAADcAADhAADfAADhAADhAADgAAD/AADjAADiAADiAADjAADjAADhAAD///+ZudeEAAAAYXRSTlMAGUAEI/CwlDMN8Zxs9hPTc0PcAq3iSh3740m1hX8B2v4mB+j8HniMXKq77grIZDHQnzv3UqGmd8El/foa3lO3fgmXOINHhvMiUMM8LNaBa8D4aVTyFnAIuZpLAzZGPi0SEn2rxQAAAAFiS0dEYiu5HTwAAAAJcEhZcwAAAdEAAAHRAQyRTPMAAAAHdElNRQflDA8OIxS5I1PQAAABCUlEQVQ4y2NgoDNgZGLGK8/CmsiGVwF7YmIiBx55Ti6gAm48CniA8om8fLgV8IMUJArglBcEyycKCeNSIAKUFQViMRzy4hKJiZJSQAXSOBTIAOVk5eQTExUUscorKScmqqgyqAGVqWNVoAGU4dLU1AJS2jrYFOgmIoAeFnl9JPlEAywKDJEVJBphyPMZA4VNOEDAFMgyw1BgDhS1gDAtrRITrW3Q5IVtgQrsoBx7INuBgRzg6CSOzHV2cUVT4Jbo7uYBU+zplZho5Y0i72MN8qCvoZ+/uXpAINi3QSgKgkMS0YB8KKoV4tzWyNKiYeEYzmQMi4AaIxQZFY3dK9HiMbFx8QlkBQO5AADiCU4jdj6PHwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMS0xMi0xNVQxNDozNToyMCswMDowMJfACAgAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjEtMTItMTVUMTQ6MzU6MjArMDA6MDDmnbC0AAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==" alt=""></div>
+      <div><p class="eyebrow">ATTENSAM</p><h1 id="settings-heading">Einstellungen</h1></div>
+      <a id="mobile-cities-button" class="nav-link" href="taskpane.html?view=cities&amp;mobile=1" aria-label="Standorte auswählen" title="Standorte" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V21"/><path d="M15 9.5h3a1 1 0 0 1 1 1V21"/><path d="M3 21h18"/><path d="M8.5 7.5h1M11 7.5h1M8.5 11h1M11 11h1M8.5 14.5h1M11 14.5h1" stroke-linecap="round"/><path d="M9.5 21v-3h2v3"/></svg></a>
+      <button id="mobile-add-button" class="nav-link" type="button" aria-label="Benutzerdefinierte Signatur hinzufügen" title="Benutzerdefinierte Signatur hinzufügen" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3.5v5h5"/><path d="M12 11.5v6M9 14.5h6"/></svg></button>
+      <a id="mobile-away-button" class="nav-link" href="taskpane.html?view=away&amp;mobile=1" aria-label="Abwesenheit und Weiterleitung" title="Abwesenheit" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 6.5l8 6 8-6"/><path d="M15.5 21.5a3.5 3.5 0 1 1 4-3.4"/><path d="M19.5 16v2.2h-2.2"/></svg></a>
+      <a id="settings-back" class="nav-link" href="taskpane.html" aria-label="Zurück" title="Zurück">&#8592;</a>
+    </header>
+    <main id="mobile-signature-picker" hidden>
+      <p class="hint" style="margin-top:0">Lange auf eine Signatur drücken, um ihre Einstellungen zu öffnen oder sie vorzuwählen. Die vorgewählte Signatur wird automatisch eingefügt.</p>
+      <div id="mobile-signature-list"></div>
+    </main>
+    <div id="mobile-signature-menu" class="context-menu" role="menu" hidden>
+      <button id="mobile-open-settings" type="button" role="menuitem">Einstellungen</button>
+      <button id="mobile-set-default" type="button" role="menuitem">Als Standard auswählen</button>
+      <button id="mobile-edit-signature" type="button" role="menuitem" hidden>Signatur bearbeiten</button>
+      <button id="mobile-delete-signature" type="button" role="menuitem" hidden>Signatur löschen</button>
+    </div>
+    <main id="mobile-custom-editor" hidden>
+      <h2 id="mobile-editor-heading" style="margin-top:0">Neue Signatur</h2>
+      <div class="field"><label for="mobile-signature-title">Titel</label><input id="mobile-signature-title" type="text" maxlength="80" autocomplete="off" placeholder="z. B. Messe-Signatur"></div>
+      <div class="field"><label for="mobile-signature-html">Signatur</label><div id="mobile-signature-html" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Signatur hier eingeben, z. B. {FirstName} {LastName}"></div></div>
+      <div class="editor-actions"><button id="mobile-signature-save" class="primary-action" type="button">Speichern</button><button id="mobile-signature-cancel" class="secondary-action" type="button">Abbrechen</button></div>
+      <p class="hint">Maximal 3 benutzerdefinierte Signaturen. Platzhalter wie {FirstName}, {LastName}, {JobTitle}, {Mobile} werden automatisch ersetzt. <a class="inline-link" href="placeholders.html">Alle Platzhalter</a></p>
+    </main>
+    <main id="settings-main" hidden>
+      <h2>Darstellung</h2>
+      <div class="field" style="margin-top:22px">
+        <label for="greeting-mode">Grußformel</label>
+        <select id="greeting-mode" disabled>
+          <option value="MfG0">Keine Grußformel</option>
+          <option value="MfG1">Mit freundlichen Grüßen</option>
+          <option value="MfG2">Freundliche Grüße</option>
+          <option value="MfG3">LG</option>
+          <option value="MfGCustom">Benutzerdefiniert</option>
+        </select>
+      </div>
+      <div id="custom-greeting-field" class="field" hidden>
+        <label for="custom-greeting">Eigene Grußformel</label>
+        <input id="custom-greeting" type="text" maxlength="200" autocomplete="off" placeholder="z. B. Schöne Grüße" disabled>
+      </div>
+      <div id="greeting-leading-lines-field" class="field" hidden>
+        <label for="greeting-leading-lines">Zeilen vor Grußformel</label>
+        <select id="greeting-leading-lines" disabled>
+          <option value="1">1 Zeile</option>
+          <option value="2">2 Zeilen</option>
+          <option value="3">3 Zeilen</option>
+        </select>
+      </div>
+      <div id="greeting-lines-field" class="field" hidden>
+        <label for="greeting-lines">Zeilen zwischen Grußformel und Signatur</label>
+        <select id="greeting-lines" disabled>
+          <option value="1">1 Zeile</option>
+          <option value="2">2 Zeilen</option>
+          <option value="3">3 Zeilen</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="phone-mode">Nummer anzeigen</label>
+        <select id="phone-mode" disabled>
+          <option value="Alles">Handy und Festnetz</option>
+          <option value="Handy">Nur Handy</option>
+          <option value="Festnetz">Nur Festnetz</option>
+          <option value="Office">Office Nummer</option>
+          <option id="edv-hotline-option" value="EDVHotline" hidden disabled>EDV Hotline</option>
+        </select>
+        <div id="combined-phone-warning" class="validation-warnings" role="alert" hidden><p>Informationen über Festnetznummer und Mobilnummer fehlen, bitte EDV kontaktieren!</p></div>
+        <div id="mobile-phone-warning" class="validation-warnings" role="alert" hidden><p>Benutzer hat keine Handynummer, bitte EDV kontaktieren!</p></div>
+        <div id="landline-phone-warning" class="validation-warnings" role="alert" hidden><p>Benutzer hat keine Festnetznummer, bitte EDV kontaktieren!</p></div>
+      </div>
+      <div id="name-change-fields" class="field" hidden>
+        <div class="field"><label for="custom-first-name">Benutzerdefinierte Vorname</label><input id="custom-first-name" type="text" maxlength="100" autocomplete="off" disabled></div>
+        <div class="field"><label for="custom-last-name">Benutzerdefinierte Nachname</label><input id="custom-last-name" type="text" maxlength="100" autocomplete="off" disabled></div>
+      </div>
+      <div id="mobile-usage-field" class="field">
+        <label class="checkbox-row" for="mobile-usage"><input id="mobile-usage" type="checkbox" disabled><span>Mobile Nutzung</span></label>
+      </div>
+      <div id="mobile-usage-text-field" class="field" hidden>
+        <label for="mobile-usage-text">Benutzerdefinierte Texterweiterung</label>
+        <input id="mobile-usage-text" type="text" maxlength="300" autocomplete="off" placeholder="z. B. Bitte Schreibfehler nicht beachten" disabled>
+      </div>
+      <div class="field">
+        <label class="checkbox-row" for="confidentiality"><input id="confidentiality" type="checkbox" disabled><span>Vertraulichkeit</span></label>
+      </div>
+      <div id="confidentiality-english-field" class="field nested-field" hidden>
+        <label class="checkbox-row" for="confidentiality-english"><input id="confidentiality-english" type="checkbox" disabled><span>Auch auf Englisch einfügen</span></label>
+      </div>
+      <div class="field" style="margin-top:22px">
+        <label for="font-size">Schriftgröße</label>
+        <select id="font-size" disabled>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12">12 (Standard)</option>
+          <option value="14">14</option>
+        </select>
+      </div>
+      <h2 style="margin-top:28px">Automatisches Einfügen</h2>
+      <div id="disable-computer-insertion-field" class="field" hidden>
+        <label class="checkbox-row" for="disable-computer-insertion"><input id="disable-computer-insertion" type="checkbox" disabled><span>Signatur nicht einfügen</span></label>
+      </div>
+      <div id="disable-mobile-insertion-field" class="field" hidden>
+        <label class="checkbox-row" for="disable-mobile-insertion"><input id="disable-mobile-insertion" type="checkbox" disabled><span>Signatur auf Handy nicht einfügen</span></label>
+      </div>
+      <div id="automatic-insertion-options" hidden>
+      <div class="field" style="margin-top:22px">
+        <label class="checkbox-row" for="skip-internal-only"><input id="skip-internal-only" type="checkbox" disabled><span>Signatur bei internen Emails nicht einfügen</span></label>
+      </div>
+      <div id="internal-signature-field" class="field nested-field" hidden>
+        <label for="internal-signature-text">Signatur für interne E-Mails</label>
+        <textarea id="internal-signature-text" rows="3" maxlength="500" placeholder="z. B. LG Peter" disabled></textarea>
+        <p class="hint">Leer lassen, um keine Signatur einzufügen. Gilt, wenn die interne E-Mail-Regel greift.</p>
+      </div>
+      <div id="skip-internal-new-mail-field" class="field nested-field" hidden>
+        <label class="checkbox-row" for="skip-internal-new-mail"><input id="skip-internal-new-mail" type="checkbox" disabled><span>Auch bei neuen Mails nicht einfügen</span></label>
+      </div>
+      <div class="field">
+        <label class="checkbox-row" for="auto-insert-replies"><input id="auto-insert-replies" type="checkbox" disabled><span>Automatisches Einfügen bei Antworten</span></label>
+      </div>
+      <div class="field">
+        <label class="checkbox-row" for="auto-insert-forwards"><input id="auto-insert-forwards" type="checkbox" disabled><span>Automatisches Einfügen bei Weiterleitungen</span></label>
+      </div>
+      <div class="field">
+        <label class="checkbox-row" for="skip-ase-emails"><input id="skip-ase-emails" type="checkbox" disabled><span>Bei ASE generierten Mails keine Signatur einfügen</span></label>
+      </div>
+      <div class="field">
+        <label class="checkbox-row" for="auto-insert-meetings"><input id="auto-insert-meetings" type="checkbox" disabled><span>Automatisches Einfügen bei Besprechungen</span></label>
+      </div>
+      </div>
+      <div class="reset-settings">
+        <div id="reset-settings-box" hidden>
+          <p>Diese Signatur hat eigene Einstellungen.</p>
+          <button id="reset-settings-button" class="secondary-action" type="button">Einstellungen der Standard-Signatur übernehmen</button>
+        </div>
+        <button id="reset-defaults-button" class="secondary-action" type="button">Auf Grundeinstellungen zurücksetzen</button>
+      </div>
+    </main>
+    <main id="settings-access-denied" hidden>
+      <p class="access-denied">Sie haben keinen Zugriff auf dieses Add-In, bitte EDV kontaktieren!</p>
+    </main>
+    <footer class="status-footer">
+      <div class="footer-inner">
+        <p id="settings-status" role="status" aria-live="polite">Einstellungen werden geladen …</p>
+        <button id="close-button" type="button">Fertig</button>
+      </div>
+    </footer>
+  </section>
+  <section id="cities-view" class="route-view">
+    <header>
+      <div class="logo-frame" aria-hidden="true"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABKVBMVEUAAADgAADfAAD/AADiAADhAADhAADiAADhAADYAADhAADiAADgAADhAADkAADhAADgAADhAADhAAD/AADiAADhAADgAADlAADhAADhAADgAADhAADgAADhAAD/AADhAADhAADkAADbAADhAADhAADdAADhAADiAADhAADhAADhAADhAADmAADgAADgAADgAADiAADhAADhAADhAADgAADhAADgAADhAADhAADjAADhAADhAADiAADhAADgAADgAADhAADjAADhAADfAADiAADiAADhAADhAADhAADiAADhAADhAADiAADhAADhAADgAADgAADhAADiAADhAADhAADcAADhAADfAADhAADhAADgAAD/AADjAADiAADiAADjAADjAADhAAD///+ZudeEAAAAYXRSTlMAGUAEI/CwlDMN8Zxs9hPTc0PcAq3iSh3740m1hX8B2v4mB+j8HniMXKq77grIZDHQnzv3UqGmd8El/foa3lO3fgmXOINHhvMiUMM8LNaBa8D4aVTyFnAIuZpLAzZGPi0SEn2rxQAAAAFiS0dEYiu5HTwAAAAJcEhZcwAAAdEAAAHRAQyRTPMAAAAHdElNRQflDA8OIxS5I1PQAAABCUlEQVQ4y2NgoDNgZGLGK8/CmsiGVwF7YmIiBx55Ti6gAm48CniA8om8fLgV8IMUJArglBcEyycKCeNSIAKUFQViMRzy4hKJiZJSQAXSOBTIAOVk5eQTExUUscorKScmqqgyqAGVqWNVoAGU4dLU1AJS2jrYFOgmIoAeFnl9JPlEAywKDJEVJBphyPMZA4VNOEDAFMgyw1BgDhS1gDAtrRITrW3Q5IVtgQrsoBx7INuBgRzg6CSOzHV2cUVT4Jbo7uYBU+zplZho5Y0i72MN8qCvoZ+/uXpAINi3QSgKgkMS0YB8KKoV4tzWyNKiYeEYzmQMi4AaIxQZFY3dK9HiMbFx8QlkBQO5AADiCU4jdj6PHwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMS0xMi0xNVQxNDozNToyMCswMDowMJfACAgAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjEtMTItMTVUMTQ6MzU6MjArMDA6MDDmnbC0AAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==" alt=""></div>
+      <div><p class="eyebrow">ATTENSAM</p><h1>Standorte</h1></div>
+      <a id="cities-back" class="nav-link" href="taskpane.html" aria-label="Zurück zur Signatur" title="Zurück">&#8592;</a>
+    </header>
+    <main>
+      <p class="hint" style="margin-top:0">Wähle die Standorte, deren Signatur zum Einfügen angezeigt werden soll.</p>
+      <div id="city-checkboxes" role="group" aria-label="Standorte"></div>
+    </main>
+    <footer class="status-footer">
+      <div class="footer-inner">
+        <p id="cities-status" role="status" aria-live="polite">Standorte werden geladen …</p>
+      </div>
+    </footer>
+  </section>
+  <section id="away-view" class="route-view">
+    <header>
+      <div class="logo-frame" aria-hidden="true"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABKVBMVEUAAADgAADfAAD/AADiAADhAADhAADiAADhAADYAADhAADiAADgAADhAADkAADhAADgAADhAADhAAD/AADiAADhAADgAADlAADhAADhAADgAADhAADgAADhAAD/AADhAADhAADkAADbAADhAADhAADdAADhAADiAADhAADhAADhAADhAADmAADgAADgAADgAADiAADhAADhAADhAADgAADhAADgAADhAADhAADjAADhAADhAADiAADhAADgAADgAADhAADjAADhAADfAADiAADiAADhAADhAADhAADiAADhAADhAADiAADhAADhAADgAADgAADhAADiAADhAADhAADcAADhAADfAADhAADhAADgAAD/AADjAADiAADiAADjAADjAADhAAD///+ZudeEAAAAYXRSTlMAGUAEI/CwlDMN8Zxs9hPTc0PcAq3iSh3740m1hX8B2v4mB+j8HniMXKq77grIZDHQnzv3UqGmd8El/foa3lO3fgmXOINHhvMiUMM8LNaBa8D4aVTyFnAIuZpLAzZGPi0SEn2rxQAAAAFiS0dEYiu5HTwAAAAJcEhZcwAAAdEAAAHRAQyRTPMAAAAHdElNRQflDA8OIxS5I1PQAAABCUlEQVQ4y2NgoDNgZGLGK8/CmsiGVwF7YmIiBx55Ti6gAm48CniA8om8fLgV8IMUJArglBcEyycKCeNSIAKUFQViMRzy4hKJiZJSQAXSOBTIAOVk5eQTExUUscorKScmqqgyqAGVqWNVoAGU4dLU1AJS2jrYFOgmIoAeFnl9JPlEAywKDJEVJBphyPMZA4VNOEDAFMgyw1BgDhS1gDAtrRITrW3Q5IVtgQrsoBx7INuBgRzg6CSOzHV2cUVT4Jbo7uYBU+zplZho5Y0i72MN8qCvoZ+/uXpAINi3QSgKgkMS0YB8KKoV4tzWyNKiYeEYzmQMi4AaIxQZFY3dK9HiMbFx8QlkBQO5AADiCU4jdj6PHwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMS0xMi0xNVQxNDozNToyMCswMDowMJfACAgAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjEtMTItMTVUMTQ6MzU6MjArMDA6MDDmnbC0AAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==" alt=""></div>
+      <div><p class="eyebrow">ATTENSAM</p><h1>Abwesenheit</h1></div>
+      <a id="away-back" class="nav-link" href="taskpane.html" aria-label="Zurück zur Signatur" title="Zurück">&#8592;</a>
+    </header>
+    <main id="away-main" hidden>
+      <p id="away-account" class="hint" style="margin-top:0" hidden></p>
+      <form id="away-form" novalidate>
+        <h2>Automatische Antworten</h2>
+        <label class="checkbox-row" for="away-reply-on"><input id="away-reply-on" type="checkbox"><span>Automatische Antworten aktivieren</span></label>
+        <p class="hint">Antworten werden einmal pro Absender gesendet.</p>
+        <div id="away-reply-fields" class="field nested-field" hidden>
+          <label class="checkbox-row" for="away-period-on"><input id="away-period-on" type="checkbox"><span>Nur in einem Zeitraum senden</span></label>
+          <div id="away-dates" class="away-dates" hidden>
+            <div class="field"><label for="away-start">Start</label><input id="away-start" type="datetime-local"></div>
+            <div class="field"><label for="away-end">Ende</label><input id="away-end" type="datetime-local"></div>
+          </div>
+          <p id="away-date-error" class="away-error" aria-live="polite"></p>
+        <div class="field">
+          <label id="away-internal-label" for="away-internal">Antwort innerhalb der Organisation</label>
+          <div class="away-toolbar" role="toolbar" aria-label="Formatierung">
+            <button type="button" data-cmd="bold" aria-label="Fett"><b>B</b></button>
+            <button type="button" data-cmd="italic" aria-label="Kursiv"><i>I</i></button>
+            <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+            <button type="button" data-cmd="createLink">Link</button>
+            <button type="button" class="away-signature-button" data-signature="internal">Signatur einfügen</button>
+          </div>
+          <div class="away-link-bar" hidden>
+            <input type="text" inputmode="url" autocomplete="off" aria-label="Link-Adresse" placeholder="https://…">
+            <button type="button" data-link="ok">Einfügen</button>
+            <button type="button" data-link="cancel">Abbrechen</button>
+          </div>
+          <div id="away-internal" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="away-internal-label" data-placeholder="Automatische Antwort eingeben …"></div>
+          <p id="away-internal-error" class="away-error" aria-live="polite"></p>
+        </div>
+          <label class="checkbox-row" for="away-external-on"><input id="away-external-on" type="checkbox"><span>Eigene Antwort für externe Personen</span></label>
+          <p class="hint">Deaktiviert: Externe Personen erhalten dieselbe Antwort.</p>
+          <div id="away-external-fields" hidden>
+        <div class="field">
+          <label id="away-external-label" for="away-external">Antwort außerhalb der Organisation</label>
+          <div class="away-toolbar" role="toolbar" aria-label="Formatierung">
+            <button type="button" data-cmd="bold" aria-label="Fett"><b>B</b></button>
+            <button type="button" data-cmd="italic" aria-label="Kursiv"><i>I</i></button>
+            <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+            <button type="button" data-cmd="createLink">Link</button>
+            <button type="button" class="away-signature-button" data-signature="external">Signatur einfügen</button>
+          </div>
+          <div class="away-link-bar" hidden>
+            <input type="text" inputmode="url" autocomplete="off" aria-label="Link-Adresse" placeholder="https://…">
+            <button type="button" data-link="ok">Einfügen</button>
+            <button type="button" data-link="cancel">Abbrechen</button>
+          </div>
+          <div id="away-external" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="away-external-label" data-placeholder="Antwort für externe Personen eingeben …"></div>
+          <p id="away-external-error" class="away-error" aria-live="polite"></p>
+        </div>
+          </div>
+        </div>
+        <h2>Automatische Weiterleitung</h2>
+        <label class="checkbox-row" for="away-forward-on"><input id="away-forward-on" type="checkbox"><span>Weiterleitung aktivieren</span></label>
+        <div id="away-forward-fields" class="field nested-field" hidden>
+          <div class="field">
+            <label for="away-forward-address">Weiterleiten an</label>
+            <input id="away-forward-address" type="email" autocomplete="email" placeholder="E-Mail-Adresse eingeben">
+            <p class="hint">Erlaubte Domain: <b id="away-domain">…</b></p>
+            <p id="away-forward-error" class="away-error" aria-live="polite"></p>
+          </div>
+          <label class="checkbox-row" for="away-forward-copy"><input id="away-forward-copy" type="checkbox" checked><span>Eine Kopie im Posteingang behalten</span></label>
+          <p class="hint">Aktiviert: Die Nachricht bleibt im Posteingang. Deaktiviert: Sie wird weitergeleitet, als gelesen markiert und nach „Gelöschte Elemente“ verschoben.</p>
+        </div>
+      </form>
+    </main>
+    <main id="away-access-denied" hidden><p class="hint" style="margin-top:0">Sie haben keinen Zugriff auf dieses Add-In, bitte EDV kontaktieren!</p></main>
+    <footer class="status-footer">
+      <div class="footer-inner">
+        <p id="away-status" role="status" aria-live="polite">Wird geladen …</p>
+        <button id="away-retry" class="secondary-action" type="button" hidden>Erneut versuchen</button>
+        <button id="away-save" class="primary-action" type="submit" form="away-form" disabled>Speichern</button>
+      </div>
+    </footer>
+  </section>
+  <section id="errors-view" class="route-view">
+    <header>
+      <div class="logo-frame" aria-hidden="true"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABKVBMVEUAAADgAADfAAD/AADiAADhAADhAADiAADhAADYAADhAADiAADgAADhAADkAADhAADgAADhAADhAAD/AADiAADhAADgAADlAADhAADhAADgAADhAADgAADhAAD/AADhAADhAADkAADbAADhAADhAADdAADhAADiAADhAADhAADhAADhAADmAADgAADgAADgAADiAADhAADhAADhAADgAADhAADgAADhAADhAADjAADhAADhAADiAADhAADgAADgAADhAADjAADhAADfAADiAADiAADhAADhAADhAADiAADhAADhAADiAADhAADhAADgAADgAADhAADiAADhAADhAADcAADhAADfAADhAADhAADgAAD/AADjAADiAADiAADjAADjAADhAAD///+ZudeEAAAAYXRSTlMAGUAEI/CwlDMN8Zxs9hPTc0PcAq3iSh3740m1hX8B2v4mB+j8HniMXKq77grIZDHQnzv3UqGmd8El/foa3lO3fgmXOINHhvMiUMM8LNaBa8D4aVTyFnAIuZpLAzZGPi0SEn2rxQAAAAFiS0dEYiu5HTwAAAAJcEhZcwAAAdEAAAHRAQyRTPMAAAAHdElNRQflDA8OIxS5I1PQAAABCUlEQVQ4y2NgoDNgZGLGK8/CmsiGVwF7YmIiBx55Ti6gAm48CniA8om8fLgV8IMUJArglBcEyycKCeNSIAKUFQViMRzy4hKJiZJSQAXSOBTIAOVk5eQTExUUscorKScmqqgyqAGVqWNVoAGU4dLU1AJS2jrYFOgmIoAeFnl9JPlEAywKDJEVJBphyPMZA4VNOEDAFMgyw1BgDhS1gDAtrRITrW3Q5IVtgQrsoBx7INuBgRzg6CSOzHV2cUVT4Jbo7uYBU+zplZho5Y0i72MN8qCvoZ+/uXpAINi3QSgKgkMS0YB8KKoV4tzWyNKiYeEYzmQMi4AaIxQZFY3dK9HiMbFx8QlkBQO5AADiCU4jdj6PHwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMS0xMi0xNVQxNDozNToyMCswMDowMJfACAgAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjEtMTItMTVUMTQ6MzU6MjArMDA6MDDmnbC0AAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==" alt=""></div>
+      <h1>Fehler</h1>
+      <a class="nav-link" href="taskpane.html" aria-label="Zurück zur Signatur" title="Zurück">&#8592;</a>
+    </header>
+    <main class="info-content">
+      <p>Hier findest du die letzten Fehler dieser Anmeldung. Öffne bei Bedarf zuerst die Signatur oder Feedback, um den Fehler erneut auszulösen.</p>
+      <p>Das Protokoll enthält bis zu 7 Einträge der letzten 24 Stunden. Es bleibt in diesem Outlook-Client und wird nicht automatisch versendet.</p>
+      <label for="error-log">Fehlerprotokoll</label>
+      <textarea id="error-log" readonly spellcheck="false"></textarea>
+      <div class="error-log-actions">
+        <button id="copy-error-log" type="button">Kopieren</button>
+        <button id="refresh-error-log" type="button">Aktualisieren</button>
+        <button id="clear-error-log" type="button">Leeren</button>
+      </div>
+      <p id="error-log-status" role="status"></p>
+    </main>
+  </section>
+  <section id="news-view" class="route-view">
+    <header>
+      <div class="logo-frame" aria-hidden="true"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABKVBMVEUAAADgAADfAAD/AADiAADhAADhAADiAADhAADYAADhAADiAADgAADhAADkAADhAADgAADhAADhAAD/AADiAADhAADgAADlAADhAADhAADgAADhAADgAADhAAD/AADhAADhAADkAADbAADhAADhAADdAADhAADiAADhAADhAADhAADhAADmAADgAADgAADgAADiAADhAADhAADhAADgAADhAADgAADhAADhAADjAADhAADhAADiAADhAADgAADgAADhAADjAADhAADfAADiAADiAADhAADhAADhAADiAADhAADhAADiAADhAADhAADgAADgAADhAADiAADhAADhAADcAADhAADfAADhAADhAADgAAD/AADjAADiAADiAADjAADjAADhAAD///+ZudeEAAAAYXRSTlMAGUAEI/CwlDMN8Zxs9hPTc0PcAq3iSh3740m1hX8B2v4mB+j8HniMXKq77grIZDHQnzv3UqGmd8El/foa3lO3fgmXOINHhvMiUMM8LNaBa8D4aVTyFnAIuZpLAzZGPi0SEn2rxQAAAAFiS0dEYiu5HTwAAAAJcEhZcwAAAdEAAAHRAQyRTPMAAAAHdElNRQflDA8OIxS5I1PQAAABCUlEQVQ4y2NgoDNgZGLGK8/CmsiGVwF7YmIiBx55Ti6gAm48CniA8om8fLgV8IMUJArglBcEyycKCeNSIAKUFQViMRzy4hKJiZJSQAXSOBTIAOVk5eQTExUUscorKScmqqgyqAGVqWNVoAGU4dLU1AJS2jrYFOgmIoAeFnl9JPlEAywKDJEVJBphyPMZA4VNOEDAFMgyw1BgDhS1gDAtrRITrW3Q5IVtgQrsoBx7INuBgRzg6CSOzHV2cUVT4Jbo7uYBU+zplZho5Y0i72MN8qCvoZ+/uXpAINi3QSgKgkMS0YB8KKoV4tzWyNKiYeEYzmQMi4AaIxQZFY3dK9HiMbFx8QlkBQO5AADiCU4jdj6PHwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMS0xMi0xNVQxNDozNToyMCswMDowMJfACAgAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjEtMTItMTVUMTQ6MzU6MjArMDA6MDDmnbC0AAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==" alt=""></div>
+      <h1>Neuigkeiten</h1>
+      <a class="nav-link" href="taskpane.html" aria-label="Zurück zur Signatur" title="Zurück">&#8592;</a>
+    </header>
+    <main class="info-content"><p class="current-version" data-release-version></p><p>Die neuesten Änderungen stehen oben. Frühere Einträge beruhen auf der verfügbaren Projekthistorie.</p><div id="release-history" aria-live="polite">Neuigkeiten werden geladen …</div><p class="info-version" data-release-version></p></main>
+  </section>
+  <script>
+    // Pick once per taskpane document. Resizing only changes CSS visibility.
+    (async function loadEasterEgg() {
+      if (document.documentElement.dataset.view !== "taskpane") return;
+      const element = document.getElementById("easter-egg");
+      if (!element) return;
+      const footer = document.querySelector("#taskpane-view .status-footer");
+      const header = document.querySelector("#taskpane-view header");
+      const main = document.getElementById("signature-main");
+      const reserveFooterSpace = () => {
+        main.style.paddingBottom = `${footer.getBoundingClientRect().height + 20}px`;
+        main.style.minHeight = `calc(100vh - ${header.getBoundingClientRect().height}px)`;
+      };
+      if (typeof ResizeObserver === "function") {
+        const layoutObserver = new ResizeObserver(reserveFooterSpace);
+        layoutObserver.observe(footer);
+        layoutObserver.observe(header);
+      }
+      else window.addEventListener("resize", reserveFooterSpace);
+      function wrapMessage(text) {
+        const lines = []; let line = "";
+        for (const word of text.trim().split(/\s+/)) {
+          // An overlong word cannot meet both constraints; omit that message.
+          if (Array.from(word).length > 50) return "";
+          const next = line ? `${line} ${word}` : word;
+          if (Array.from(next).length > 50) { lines.push(line); line = word; }
+          else line = next;
+        }
+        if (line) lines.push(line);
+        return lines.join("\n");
+      }
+      try {
+        const response = await fetch("e-e.json", { cache: "no-store" });
+        if (!response.ok) return;
+        const data = await response.json();
+        const messages = Array.isArray(data.messages)
+          ? data.messages.filter(text => typeof text === "string" && text.trim()).map(wrapMessage).filter(Boolean)
+          : [];
+        if (messages.length) element.textContent = messages[Math.floor(Math.random() * messages.length)];
+        reserveFooterSpace();
+      } catch { /* Optional decoration must not interrupt the add-in. */ }
+    })();
+  </script>
+</body>
+</html>
