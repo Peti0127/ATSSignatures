@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-build="1c92bd1d87">
+<html lang="de" data-build="b25859efad">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -12,7 +12,7 @@
     document.documentElement.dataset.mobile = route.get("mobile") === "1" ? "true" : "false";
   </script>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-  <script defer src="taskpane.js?rev=1c92bd1d87"></script>
+  <script defer src="taskpane.js?rev=b25859efad"></script>
   <style>
     :root { color-scheme:light; --red:#e10000; --ink:#090909; --muted:#666; --line:#d2d2d2; --paper:#f7f7f7; --surface:#fff; --control-bg:#fff; --control-ink:#090909; --control-border:#aaa; --hover:#f1f1f1; --footer-bg:rgba(255,255,255,.98); --button-bg:#090909; --button-ink:#fff; }
     :root[data-client-theme="dark"] { color-scheme:dark; --ink:#f2f2f2; --muted:#b8b8b8; --line:#4a4a4a; --paper:#111; --surface:#222; --control-bg:#2b2b2b; --control-ink:#f5f5f5; --control-border:#656565; --hover:#333; --footer-bg:rgba(28,28,28,.98); --button-bg:#ededed; --button-ink:#111; }
@@ -174,7 +174,7 @@
       <a id="main-settings-link" class="nav-link" href="taskpane.html?view=settings&amp;signature=standard" aria-label="Einstellungen öffnen" title="Einstellungen" hidden>&#9881;</a>
       <a id="cities-button" class="nav-link" href="taskpane.html?view=cities" aria-label="Standorte auswählen" title="Standorte" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V21"/><path d="M15 9.5h3a1 1 0 0 1 1 1V21"/><path d="M3 21h18"/><path d="M8.5 7.5h1M11 7.5h1M8.5 11h1M11 11h1M8.5 14.5h1M11 14.5h1" stroke-linecap="round"/><path d="M9.5 21v-3h2v3"/></svg></a>
       <button id="custom-add-button" class="nav-link" type="button" aria-label="Benutzerdefinierte Signatur hinzufügen" title="Benutzerdefinierte Signatur hinzufügen" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3.5v5h5"/><path d="M12 11.5v6M9 14.5h6"/></svg></button>
-      <a id="away-button" class="nav-link" href="taskpane.html?view=away" aria-label="Abwesenheit und Weiterleitung" title="Abwesenheit" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 6.5l8 6 8-6"/><path d="M15.5 21.5a3.5 3.5 0 1 1 4-3.4"/><path d="M19.5 16v2.2h-2.2"/></svg></a>
+      <a id="away-button" class="nav-link" href="taskpane.html?view=away" aria-label="Abwesenheit und Weiterleitung" title="Abwesenheit" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><mask id="away-icon-cut"><rect width="24" height="24" fill="#fff"/><circle cx="19" cy="19" r="4.7" fill="#000"/></mask><g mask="url(#away-icon-cut)"><rect x="2" y="4" width="17" height="13" rx="1.5"/><path d="M2.5 5l8 6 8-6"/></g><path d="M19 15.7a3.3 3.3 0 1 1-3.3 3.3"/><path d="M14.3 20.4l1.4-1.4 1.4 1.4"/></svg></a>
       <a class="nav-link" href="hilfe.html" aria-label="Hilfe öffnen" title="Hilfe"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/></svg></a>
     </header>
     <main id="signature-main" hidden>
@@ -223,7 +223,7 @@
       <div><p class="eyebrow">ATTENSAM</p><h1 id="settings-heading">Einstellungen</h1></div>
       <a id="mobile-cities-button" class="nav-link" href="taskpane.html?view=cities&amp;mobile=1" aria-label="Standorte auswählen" title="Standorte" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V21"/><path d="M15 9.5h3a1 1 0 0 1 1 1V21"/><path d="M3 21h18"/><path d="M8.5 7.5h1M11 7.5h1M8.5 11h1M11 11h1M8.5 14.5h1M11 14.5h1" stroke-linecap="round"/><path d="M9.5 21v-3h2v3"/></svg></a>
       <button id="mobile-add-button" class="nav-link" type="button" aria-label="Benutzerdefinierte Signatur hinzufügen" title="Benutzerdefinierte Signatur hinzufügen" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3.5v5h5"/><path d="M12 11.5v6M9 14.5h6"/></svg></button>
-      <a id="mobile-away-button" class="nav-link" href="taskpane.html?view=away&amp;mobile=1" aria-label="Abwesenheit und Weiterleitung" title="Abwesenheit" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 6.5l8 6 8-6"/><path d="M15.5 21.5a3.5 3.5 0 1 1 4-3.4"/><path d="M19.5 16v2.2h-2.2"/></svg></a>
+      <a id="mobile-away-button" class="nav-link" href="taskpane.html?view=away&amp;mobile=1" aria-label="Abwesenheit und Weiterleitung" title="Abwesenheit" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><mask id="away-icon-cut-mobile"><rect width="24" height="24" fill="#fff"/><circle cx="19" cy="19" r="4.7" fill="#000"/></mask><g mask="url(#away-icon-cut-mobile)"><rect x="2" y="4" width="17" height="13" rx="1.5"/><path d="M2.5 5l8 6 8-6"/></g><path d="M19 15.7a3.3 3.3 0 1 1-3.3 3.3"/><path d="M14.3 20.4l1.4-1.4 1.4 1.4"/></svg></a>
       <a id="settings-back" class="nav-link" href="taskpane.html" aria-label="Zurück" title="Zurück">&#8592;</a>
     </header>
     <main id="mobile-signature-picker" hidden>
