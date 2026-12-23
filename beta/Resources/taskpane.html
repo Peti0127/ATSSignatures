@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-build="fd6814a1c8">
+<html lang="de" data-build="5b9172f944">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -12,7 +12,7 @@
     document.documentElement.dataset.mobile = route.get("mobile") === "1" ? "true" : "false";
   </script>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-  <script defer src="taskpane.js?rev=fd6814a1c8"></script>
+  <script defer src="taskpane.js?rev=5b9172f944"></script>
   <style>
     :root { color-scheme:light; --red:#e10000; --ink:#090909; --muted:#666; --line:#d2d2d2; --paper:#f7f7f7; --surface:#fff; --control-bg:#fff; --control-ink:#090909; --control-border:#aaa; --hover:#f1f1f1; --footer-bg:rgba(255,255,255,.98); --button-bg:#090909; --button-ink:#fff; }
     :root[data-client-theme="dark"] { color-scheme:dark; --ink:#f2f2f2; --muted:#b8b8b8; --line:#4a4a4a; --paper:#111; --surface:#222; --control-bg:#2b2b2b; --control-ink:#f5f5f5; --control-border:#656565; --hover:#333; --footer-bg:rgba(28,28,28,.98); --button-bg:#ededed; --button-ink:#111; }
@@ -60,6 +60,10 @@
     .away-error:empty { display:none; }
     #away-view .rich-editor { min-height:140px; }
     #away-account.warn { color:var(--red); font-weight:700; }
+    #away-view .footer-inner { flex-direction:column; align-items:stretch; gap:8px; }
+    #away-view .footer-actions { justify-content:flex-start; }
+    #away-view .footer-actions .feedback-button { display:inline-flex; align-items:center; }
+    #away-view .footer-actions .feedback-button:disabled { border-color:var(--control-border); color:var(--control-ink); background:var(--control-bg); }
     header { display:flex; align-items:center; gap:12px; min-height:72px; padding:15px 18px; background:var(--surface); border-bottom:3px solid var(--red); }
     .logo-frame { display:grid; place-items:center; width:38px; height:34px; flex:0 0 auto; padding-right:12px; border-right:1px solid var(--line); }
     .logo { display:block; width:24px; height:24px; object-fit:contain; }
@@ -453,9 +457,11 @@
     <main id="away-access-denied" hidden><p class="hint" style="margin-top:0">Sie haben keinen Zugriff auf dieses Add-In, bitte EDV kontaktieren!</p></main>
     <footer class="status-footer">
       <div class="footer-inner">
+        <div class="footer-actions">
+          <button id="away-save" class="feedback-button" type="submit" form="away-form" disabled>Speichern</button>
+          <button id="away-retry" class="feedback-button" type="button" hidden>Erneut versuchen</button>
+        </div>
         <p id="away-status" role="status" aria-live="polite">Wird geladen …</p>
-        <button id="away-retry" class="secondary-action" type="button" hidden>Erneut versuchen</button>
-        <button id="away-save" class="primary-action" type="submit" form="away-form" disabled>Speichern</button>
       </div>
     </footer>
   </section>
