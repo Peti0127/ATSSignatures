@@ -1,10 +1,17 @@
 {
-  "version": "1.6.1 BETA Hotfix 1",
+  "version": "1.6.2 BETA",
   "releases": [
     {
-      "version": "1.6.1 BETA Hotfix 1",
+      "version": "1.6.2 BETA",
       "changes": [
-        "Der Button „Speichern“ auf der Seite „Abwesenheit“ sieht jetzt genau so aus wie „Neuigkeiten“ und steht an derselben Stelle"
+        "Abwesenheit: Eingeschaltete Formatierungen (Fett, Kursiv, Liste, Link) sind jetzt hervorgehoben",
+        "Abwesenheit: Liste und Link haben neue Symbole, der Button „Signatur einfügen“ heißt jetzt „Signatur“"
+      ]
+    },
+    {
+      "version": "1.6.1 BETA",
+      "changes": [
+        "Der Button „Speichern“ auf der Seite „Abwesenheit“ sieht jetzt aus wie die anderen Buttons im Add-In"
       ]
     },
     {

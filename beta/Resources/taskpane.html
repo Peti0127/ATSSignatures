@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-build="5b9172f944">
+<html lang="de" data-build="1c92bd1d87">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -12,7 +12,7 @@
     document.documentElement.dataset.mobile = route.get("mobile") === "1" ? "true" : "false";
   </script>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-  <script defer src="taskpane.js?rev=5b9172f944"></script>
+  <script defer src="taskpane.js?rev=1c92bd1d87"></script>
   <style>
     :root { color-scheme:light; --red:#e10000; --ink:#090909; --muted:#666; --line:#d2d2d2; --paper:#f7f7f7; --surface:#fff; --control-bg:#fff; --control-ink:#090909; --control-border:#aaa; --hover:#f1f1f1; --footer-bg:rgba(255,255,255,.98); --button-bg:#090909; --button-ink:#fff; }
     :root[data-client-theme="dark"] { color-scheme:dark; --ink:#f2f2f2; --muted:#b8b8b8; --line:#4a4a4a; --paper:#111; --surface:#222; --control-bg:#2b2b2b; --control-ink:#f5f5f5; --control-border:#656565; --hover:#333; --footer-bg:rgba(28,28,28,.98); --button-bg:#ededed; --button-ink:#111; }
@@ -52,6 +52,8 @@
     .away-toolbar { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:4px; }
     .away-toolbar button, .away-link-bar button { min-height:30px; padding:0 9px; border:1px solid var(--control-border); border-radius:0; background:var(--control-bg); color:var(--control-ink); font-size:12px; cursor:pointer; }
     .away-toolbar button:hover, .away-link-bar button:hover { border-color:var(--red); color:var(--red); }
+    .away-toolbar button[data-cmd] { display:inline-flex; align-items:center; justify-content:center; min-width:32px; padding:0 7px; }
+    .away-toolbar button[aria-pressed="true"] { background:var(--control-bg); background:color-mix(in srgb, var(--red) 12%, var(--control-bg)); border-color:var(--red); border-color:color-mix(in srgb, var(--red) 45%, var(--control-border)); color:var(--red); }
     .away-toolbar .away-signature-button { margin-left:auto; font-weight:700; }
     .away-link-bar { display:flex; gap:4px; margin-bottom:4px; }
     .away-link-bar[hidden] { display:none; }
@@ -60,10 +62,8 @@
     .away-error:empty { display:none; }
     #away-view .rich-editor { min-height:140px; }
     #away-account.warn { color:var(--red); font-weight:700; }
-    #away-view .footer-inner { flex-direction:column; align-items:stretch; gap:8px; }
-    #away-view .footer-actions { justify-content:flex-start; }
-    #away-view .footer-actions .feedback-button { display:inline-flex; align-items:center; }
-    #away-view .footer-actions .feedback-button:disabled { border-color:var(--control-border); color:var(--control-ink); background:var(--control-bg); }
+    #away-save { margin-left:auto; }
+    #away-save:disabled { border-color:var(--control-border); color:var(--control-ink); background:var(--control-bg); }
     header { display:flex; align-items:center; gap:12px; min-height:72px; padding:15px 18px; background:var(--surface); border-bottom:3px solid var(--red); }
     .logo-frame { display:grid; place-items:center; width:38px; height:34px; flex:0 0 auto; padding-right:12px; border-right:1px solid var(--line); }
     .logo { display:block; width:24px; height:24px; object-fit:contain; }
@@ -404,11 +404,11 @@
         <div class="field">
           <label id="away-internal-label" for="away-internal">Antwort innerhalb der Organisation</label>
           <div class="away-toolbar" role="toolbar" aria-label="Formatierung">
-            <button type="button" data-cmd="bold" aria-label="Fett"><b>B</b></button>
-            <button type="button" data-cmd="italic" aria-label="Kursiv"><i>I</i></button>
-            <button type="button" data-cmd="insertUnorderedList">• Liste</button>
-            <button type="button" data-cmd="createLink">Link</button>
-            <button type="button" class="away-signature-button" data-signature="internal">Signatur einfügen</button>
+            <button type="button" data-cmd="bold" aria-label="Fett" title="Fett" aria-pressed="false"><b>B</b></button>
+            <button type="button" data-cmd="italic" aria-label="Kursiv" title="Kursiv" aria-pressed="false"><i>I</i></button>
+            <button type="button" data-cmd="insertUnorderedList" aria-label="Liste" title="Liste" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor" stroke="none"/><path d="M9 6h11M9 12h11M9 18h11"/></svg></button>
+            <button type="button" data-cmd="createLink" aria-label="Link" title="Link" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+            <button type="button" class="away-signature-button" data-signature="internal" title="Deine Signatur einfügen">Signatur</button>
           </div>
           <div class="away-link-bar" hidden>
             <input type="text" inputmode="url" autocomplete="off" aria-label="Link-Adresse" placeholder="https://…">
@@ -424,11 +424,11 @@
         <div class="field">
           <label id="away-external-label" for="away-external">Antwort außerhalb der Organisation</label>
           <div class="away-toolbar" role="toolbar" aria-label="Formatierung">
-            <button type="button" data-cmd="bold" aria-label="Fett"><b>B</b></button>
-            <button type="button" data-cmd="italic" aria-label="Kursiv"><i>I</i></button>
-            <button type="button" data-cmd="insertUnorderedList">• Liste</button>
-            <button type="button" data-cmd="createLink">Link</button>
-            <button type="button" class="away-signature-button" data-signature="external">Signatur einfügen</button>
+            <button type="button" data-cmd="bold" aria-label="Fett" title="Fett" aria-pressed="false"><b>B</b></button>
+            <button type="button" data-cmd="italic" aria-label="Kursiv" title="Kursiv" aria-pressed="false"><i>I</i></button>
+            <button type="button" data-cmd="insertUnorderedList" aria-label="Liste" title="Liste" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor" stroke="none"/><path d="M9 6h11M9 12h11M9 18h11"/></svg></button>
+            <button type="button" data-cmd="createLink" aria-label="Link" title="Link" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+            <button type="button" class="away-signature-button" data-signature="external" title="Deine Signatur einfügen">Signatur</button>
           </div>
           <div class="away-link-bar" hidden>
             <input type="text" inputmode="url" autocomplete="off" aria-label="Link-Adresse" placeholder="https://…">
@@ -457,11 +457,9 @@
     <main id="away-access-denied" hidden><p class="hint" style="margin-top:0">Sie haben keinen Zugriff auf dieses Add-In, bitte EDV kontaktieren!</p></main>
     <footer class="status-footer">
       <div class="footer-inner">
-        <div class="footer-actions">
-          <button id="away-save" class="feedback-button" type="submit" form="away-form" disabled>Speichern</button>
-          <button id="away-retry" class="feedback-button" type="button" hidden>Erneut versuchen</button>
-        </div>
         <p id="away-status" role="status" aria-live="polite">Wird geladen …</p>
+        <button id="away-retry" class="secondary-action" type="button" hidden>Erneut versuchen</button>
+        <button id="away-save" class="feedback-button" type="submit" form="away-form" disabled>Speichern</button>
       </div>
     </footer>
   </section>
