@@ -1,6 +1,12 @@
 {
-  "version": "1.6.0 BETA",
+  "version": "1.6.1 BETA",
   "releases": [
+    {
+      "version": "1.6.1 BETA",
+      "changes": [
+        "Der Button „Speichern“ auf der Seite „Abwesenheit“ sieht jetzt aus wie die anderen Buttons im Add-In"
+      ]
+    },
     {
       "version": "1.6.0 BETA",
       "changes": [
