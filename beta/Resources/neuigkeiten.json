@@ -1,6 +1,12 @@
 {
-  "version": "1.6.3 BETA Hotfix 1",
+  "version": "1.6.4 BETA",
   "releases": [
+    {
+      "version": "1.6.4 BETA",
+      "changes": [
+        "Abwesenheit: Liste, Fett und Kursiv lassen sich jetzt wie in Word mit einem Klick ein- und wieder ausschalten (in der Antwort für Kollegen hat das bisher nicht funktioniert)"
+      ]
+    },
     {
       "version": "1.6.3 BETA Hotfix 1",
       "changes": [
